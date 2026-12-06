@@ -238,11 +238,13 @@ function buildDrag(q,area){
      "✅ All matches correct!":"❌ Some matches are incorrect. Try again.";
     document.getElementById("feedback").style.color=correct?"#65f0a0":"#ff9999";
     if(correct){
-     answered=true;
-     document.getElementById("next").classList.remove("hidden");
-    }else{
-     dragMatches={};
-     setTimeout(()=>displayQuestion(),900);
+  points++;
+  answered=true;
+  document.getElementById("next").classList.remove("hidden");
+}else{
+  dragMatches={};
+  setTimeout(()=>displayQuestion(),900);
+}
     }
    }
   });
