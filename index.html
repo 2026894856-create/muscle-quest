@@ -1,252 +1,245 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muscle Quest</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #071629;
-  color: white;
-  text-align: center;
-}
-
-header {
-  padding: 22px;
-  color: #00d9ff;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-.card {
-  max-width: 750px;
-  margin: 30px auto;
-  padding: 35px 20px;
-  background: linear-gradient(145deg,#123c60,#10243c);
-  border: 1px solid #17618b;
-  border-radius: 25px;
-}
-
-h1 { font-size: 38px; }
-h2 { color: #00d9ff; }
-
-p {
-  color: #c4d4e5;
-  line-height: 1.7;
-}
-
-button {
-  background: #00c8ed;
-  color: #071629;
-  border: none;
-  padding: 14px 25px;
-  border-radius: 25px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 8px;
-}
-
-button:hover { background: #ffd166; }
-
-.option {
-  display: block;
-  width: 90%;
-  max-width: 450px;
-  margin: 12px auto;
-}
-
-.hidden { display: none; }
-
-#feedback {
-  font-weight: bold;
-  margin: 20px;
-}
-
-footer {
-  padding: 20px;
-  color: #8ba5bd;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#071629;color:white;font-family:Arial;text-align:center}
+header{padding:22px;color:#00d9ff;font-weight:bold;letter-spacing:3px}
+.card{max-width:760px;margin:25px auto;padding:28px 18px;background:linear-gradient(145deg,#123c60,#10243c);border:1px solid #17618b;border-radius:22px;width:94%}
+h1{font-size:36px}h2{color:#00d9ff}
+p{color:#d0dfeb;line-height:1.6}
+button{background:#00c8ed;color:#071629;border:0;padding:14px 22px;border-radius:25px;font-weight:bold;cursor:pointer;margin:8px}
+button:hover{background:#ffd166}
+button:disabled{opacity:.4;cursor:not-allowed}
+.option{display:block;width:95%;max-width:480px;margin:12px auto}
+.hidden{display:none}
+#feedback{font-weight:bold;min-height:28px}
+.progress{height:10px;background:#29445d;border-radius:20px;overflow:hidden;margin:18px}
+#bar{height:100%;width:0;background:#00d9ff}
+.mission{display:block;width:95%;max-width:500px;margin:12px auto;text-align:left}
+.small{font-size:13px;color:#a9c2d8}
+footer{padding:25px;color:#8ba5bd;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>MUSCLE QUEST</header>
 
 <div class="card" id="home">
-  <h1>💪 MUSCLE QUEST</h1>
-  <h2>3D Anatomy Adventure</h2>
-  <p>Welcome, Future Muscle Master!</p>
-  <p>Explore skeletal muscles and complete exciting anatomy missions.</p>
-  <button onclick="showMissions()">START ADVENTURE</button>
-  <p>5 Missions | 40 Questions | 1 Champion</p>
+<h1>💪 MUSCLE QUEST</h1>
+<h2>3D Anatomy Adventure</h2>
+<p>Welcome, Future Muscle Master!</p>
+<p>Explore skeletal muscle anatomy, complete five missions and prove your knowledge.</p>
+<h2>5 Missions | 40 Questions</h2>
+<button onclick="showMissions()">START ADVENTURE</button>
+<p class="small">Individual Player Mode</p>
 </div>
 
 <div class="card hidden" id="missions">
-  <h1>YOUR MISSIONS</h1>
-  <p>Choose your first adventure!</p>
-  <button onclick="startQuiz()">MISSION 1: MUSCLE BASICS</button>
-  <p>🔒 Mission 2: Upper Body Muscles</p>
-  <p>🔒 Mission 3: Lower Body Muscles</p>
-  <p>🔒 Mission 4: Muscle Functions</p>
-  <p>🔒 Mission 5: Final Challenge</p>
+<h1>MISSION MAP</h1>
+<p>Score 8/8 to unlock the next mission!</p>
+<div id="missionList"></div>
+<button onclick="goHome()">HOME</button>
 </div>
 
 <div class="card hidden" id="quiz">
-  <h2>MISSION 1: MUSCLE BASICS</h2>
-  <p id="progress"></p>
-  <h2 id="question"></h2>
-  <div id="options"></div>
-  <p id="feedback"></p>
-  <button id="next" class="hidden" onclick="nextQuestion()">NEXT QUESTION</button>
+<h2 id="missionTitle"></h2>
+<div class="progress"><div id="bar"></div></div>
+<p id="progress"></p>
+<p class="small" id="type"></p>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="next" class="hidden" onclick="nextQuestion()">NEXT</button>
 </div>
 
 <div class="card hidden" id="result">
-  <h1>MISSION COMPLETE! 🏆</h1>
-  <h2 id="score"></h2>
-  <p id="message"></p>
-  <button onclick="startQuiz()">PLAY AGAIN</button>
-  <button onclick="showMissions()">MISSIONS</button>
+<h1 id="resultTitle"></h1>
+<h2 id="score"></h2>
+<p id="message"></p>
+<button onclick="showMissions()">BACK TO MISSIONS</button>
+<button onclick="goHome()">HOME</button>
 </div>
 
 <footer>
-  BHS405 ANATOMY & PHYSIOLOGY
-  <br><br>
-  Created by: Nur Hazirah | Siti Julaikha | Nur Aliya Atiqah
+BHS405 ANATOMY & PHYSIOLOGY<br><br>
+Created by:<br>
+Nur Hazirah | Siti Julaikha | Nur Aliya Atiqah
 </footer>
 
 <script>
-
-const questions = [
- {
-  q: "What is the main function of skeletal muscles?",
-  a: ["Movement", "Digestion", "Breathing only", "Blood production"],
-  correct: 0
- },
- {
-  q: "How many muscles are approximately found in the human body?",
-  a: ["100", "300", "600", "1000"],
-  correct: 2
- },
- {
-  q: "Which muscle is responsible for bending the elbow?",
-  a: ["Biceps brachii", "Quadriceps", "Gastrocnemius", "Deltoid"],
-  correct: 0
- },
- {
-  q: "Which type of muscle is attached to bones?",
-  a: ["Smooth muscle", "Cardiac muscle", "Skeletal muscle", "None"],
-  correct: 2
- },
- {
-  q: "What connects muscles to bones?",
-  a: ["Ligaments", "Tendons", "Cartilage", "Nerves"],
-  correct: 1
- }
+const missions = [
+{
+title:"Mission 1: Muscle Basics",
+questions:[
+["MCQ","What is the main function of skeletal muscles?",["Movement","Digestion","Blood production","Hormone production"],0],
+["MCQ","Which type of muscle is attached to bones?",["Smooth","Cardiac","Skeletal","Visceral"],2],
+["MCQ","What connects skeletal muscles to bones?",["Ligaments","Tendons","Cartilage","Joints"],1],
+["MCQ","Which muscle is responsible for bending the elbow?",["Biceps brachii","Triceps brachii","Quadriceps","Gastrocnemius"],0],
+["MCQ","Skeletal muscle is mainly controlled by which system?",["Autonomic nervous system","Somatic nervous system","Endocrine system","Digestive system"],1],
+["TRUE/FALSE","Skeletal muscles are generally under voluntary control.",["True","False"],0],
+["TRUE/FALSE","Skeletal muscle tissue is usually non-striated.",["True","False"],1],
+["APPLICATION","Which description correctly matches skeletal muscle?",["Voluntary and attached to bones","Involuntary and found in the heart","Involuntary and found in organs","Found only in blood vessels"],0]
+]
+},
+{
+title:"Mission 2: Upper Body Muscles",
+questions:[
+["MCQ","Which muscle covers the shoulder?",["Deltoid","Biceps","Trapezius","Pectoralis major"],0],
+["MCQ","Which muscle is located at the front of the upper arm?",["Triceps brachii","Biceps brachii","Deltoid","Latissimus dorsi"],1],
+["MCQ","Which muscle extends the elbow?",["Biceps brachii","Triceps brachii","Pectoralis major","Deltoid"],1],
+["MCQ","Which muscle is found in the chest?",["Pectoralis major","Gastrocnemius","Soleus","Gluteus maximus"],0],
+["MCQ","Which large muscle is located in the upper back?",["Rectus abdominis","Trapezius","Quadriceps","Tibialis anterior"],1],
+["TRUE/FALSE","The deltoid helps abduct the arm.",["True","False"],0],
+["TRUE/FALSE","The triceps brachii is located at the front of the upper arm.",["True","False"],1],
+["MATCHING","Which muscle-function pair is correct?",["Biceps brachii – elbow flexion","Triceps brachii – elbow flexion","Deltoid – knee extension","Pectoralis major – ankle movement"],0]
+]
+},
+{
+title:"Mission 3: Lower Body Muscles",
+questions:[
+["MCQ","Which muscle group is located at the front of the thigh?",["Hamstrings","Quadriceps","Calf muscles","Gluteals"],1],
+["MCQ","Which muscle is the largest muscle of the buttock?",["Gluteus maximus","Deltoid","Sartorius","Soleus"],0],
+["MCQ","Which muscle is prominent in the calf?",["Biceps brachii","Gastrocnemius","Trapezius","Pectoralis major"],1],
+["MCQ","Which muscle helps extend the knee?",["Hamstrings","Quadriceps","Biceps brachii","Tibialis anterior"],1],
+["MCQ","Which muscle helps dorsiflex the ankle?",["Gastrocnemius","Tibialis anterior","Gluteus maximus","Soleus"],1],
+["TRUE/FALSE","The hamstrings are located at the back of the thigh.",["True","False"],0],
+["TRUE/FALSE","The quadriceps help flex the knee.",["True","False"],1],
+["APPLICATION","A patient has difficulty standing on their toes. Which muscle group may be involved?",["Calf muscles","Biceps brachii","Deltoid","Abdominal muscles"],0]
+]
+},
+{
+title:"Mission 4: Muscle Functions",
+questions:[
+["MCQ","What does flexion generally do to a joint?",["Increases joint angle","Decreases joint angle","Stops movement","Rotates the bone only"],1],
+["MCQ","What does extension generally do?",["Decreases joint angle","Increases joint angle","Bends the joint","Moves away from the midline"],1],
+["MCQ","What is abduction?",["Movement towards midline","Movement away from midline","Bending a joint","Straightening a joint"],1],
+["MCQ","What is adduction?",["Movement away from midline","Movement towards midline","Rotation only","Extension only"],1],
+["MCQ","Which is an important function of skeletal muscles?",["Heat production","Bile production","Urine filtration","Insulin secretion"],0],
+["TRUE/FALSE","Skeletal muscles help maintain body posture.",["True","False"],0],
+["TRUE/FALSE","Antagonistic muscles work together to produce opposite actions.",["True","False"],0],
+["MATCHING","Which movement-muscle pair is correct?",["Elbow flexion – biceps brachii","Knee extension – biceps brachii","Shoulder abduction – gastrocnemius","Ankle dorsiflexion – triceps brachii"],0]
+]
+},
+{
+title:"Mission 5: Final Clinical Challenge",
+questions:[
+["MCQ","Which protein forms the thin filaments in skeletal muscle?",["Myosin","Actin","Collagen","Keratin"],1],
+["MCQ","Which protein forms the thick filaments?",["Actin","Myosin","Elastin","Albumin"],1],
+["MCQ","Which ion is essential for initiating skeletal muscle contraction?",["Sodium only","Calcium","Iron","Chloride"],1],
+["MCQ","Which molecule provides energy for muscle contraction?",["ATP","DNA","RNA","Glucose only"],0],
+["MCQ","Where does a motor neuron communicate with a muscle fibre?",["Neuromuscular junction","Sarcomere","Tendon","Perimysium"],0],
+["TRUE/FALSE","The sliding filament theory involves actin and myosin.",["True","False"],0],
+["TRUE/FALSE","ATP is not required for muscle relaxation.",["True","False"],1],
+["CLINICAL CASE","A patient experiences muscle weakness after prolonged activity. Which term describes a temporary reduction in the ability to generate force?",["Muscle fatigue","Muscle hypertrophy","Muscle growth","Bone fracture"],0]
+]
+}
 ];
 
-let current = 0;
+let completed = JSON.parse(localStorage.getItem("mqCompleted") || "[false,false,false,false,false]");
+let currentMission = 0;
+let currentQuestion = 0;
 let points = 0;
 let answered = false;
 
-function hideAll() {
- document.querySelectorAll(".card").forEach(card => {
-  card.classList.add("hidden");
- });
+function hideAll(){
+ document.querySelectorAll(".card").forEach(x=>x.classList.add("hidden"));
 }
-
-function showMissions() {
+function goHome(){
+ hideAll();
+ document.getElementById("home").classList.remove("hidden");
+}
+function showMissions(){
  hideAll();
  document.getElementById("missions").classList.remove("hidden");
+ let area=document.getElementById("missionList");
+ area.innerHTML="";
+ missions.forEach((m,i)=>{
+  let unlocked=(i===0 || completed[i-1]);
+  let b=document.createElement("button");
+  b.className="mission";
+  b.disabled=!unlocked;
+  b.innerText=(completed[i]?"✅ COMPLETED: ":unlocked?"🔓 OPEN: ":"🔒 LOCKED: ")+m.title;
+  b.onclick=()=>startMission(i);
+  area.appendChild(b);
+ });
 }
-
-function startQuiz() {
- current = 0;
- points = 0;
+function startMission(i){
+ currentMission=i;
+ currentQuestion=0;
+ points=0;
  hideAll();
  document.getElementById("quiz").classList.remove("hidden");
  displayQuestion();
 }
-
-function displayQuestion() {
- answered = false;
- const item = questions[current];
-
- document.getElementById("progress").innerText =
-  "Question " + (current + 1) + " of " + questions.length;
-
- document.getElementById("question").innerText = item.q;
-
- document.getElementById("feedback").innerText = "";
+function displayQuestion(){
+ answered=false;
+ let q=missions[currentMission].questions[currentQuestion];
+ document.getElementById("missionTitle").innerText=missions[currentMission].title;
+ document.getElementById("progress").innerText="Question "+(currentQuestion+1)+" of 8";
+ document.getElementById("bar").style.width=(currentQuestion/8*100)+"%";
+ document.getElementById("type").innerText="QUESTION TYPE: "+q[0];
+ document.getElementById("question").innerText=q[1];
+ document.getElementById("feedback").innerText="";
  document.getElementById("next").classList.add("hidden");
-
- const area = document.getElementById("options");
- area.innerHTML = "";
-
- item.a.forEach((answer, index) => {
-  const btn = document.createElement("button");
-  btn.className = "option";
-  btn.innerText = answer;
-  btn.onclick = () => checkAnswer(index);
-  area.appendChild(btn);
+ let area=document.getElementById("options");
+ area.innerHTML="";
+ q[2].forEach((answer,i)=>{
+  let b=document.createElement("button");
+  b.className="option";
+  b.innerText=answer;
+  b.onclick=()=>checkAnswer(i);
+  area.appendChild(b);
  });
 }
-
-function checkAnswer(index) {
- if (answered) return;
- answered = true;
-
- const correct = questions[current].correct;
-
- if (index === correct) {
+function checkAnswer(i){
+ if(answered)return;
+ answered=true;
+ let q=missions[currentMission].questions[currentQuestion];
+ let feedback=document.getElementById("feedback");
+ if(i===q[3]){
   points++;
-  document.getElementById("feedback").innerText =
-   "✅ Correct! Well done!";
- } else {
-  document.getElementById("feedback").innerText =
-   "❌ Incorrect. Correct answer: " +
-   questions[current].a[correct];
+  feedback.innerText="✅ Correct! Well done!";
+  feedback.style.color="#65f0a0";
+ }else{
+  feedback.innerText="❌ Incorrect. Correct answer: "+q[2][q[3]];
+  feedback.style.color="#ff9999";
  }
-
- document.querySelectorAll("#options button").forEach(btn => {
-  btn.disabled = true;
- });
-
+ document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
  document.getElementById("next").classList.remove("hidden");
+ document.getElementById("next").innerText=currentQuestion===7?"SEE RESULTS":"NEXT QUESTION";
 }
-
-function nextQuestion() {
- current++;
-
- if (current < questions.length) {
+function nextQuestion(){
+ currentQuestion++;
+ if(currentQuestion<8){
   displayQuestion();
- } else {
-  showResult();
+ }else{
+  finishMission();
  }
 }
-
-function showResult() {
+function finishMission(){
  hideAll();
  document.getElementById("result").classList.remove("hidden");
-
- document.getElementById("score").innerText =
-  "Your Score: " + points + " / " + questions.length;
-
- document.getElementById("message").innerText =
-  points === 5 ? "Amazing! You are a Muscle Master!" :
-  "Good effort! Keep learning and try again!";
+ document.getElementById("score").innerText="Your Score: "+points+" / 8";
+ let title=document.getElementById("resultTitle");
+ let message=document.getElementById("message");
+ if(points===8){
+  completed[currentMission]=true;
+  localStorage.setItem("mqCompleted",JSON.stringify(completed));
+  title.innerText="MISSION PASSED! 🏆";
+  message.innerText=currentMission===4?
+   "Amazing! You completed all five missions. You are a MUSCLE MASTER!":
+   "Perfect score! The next mission is now unlocked. Keep going!";
+ }else{
+  title.innerText="MISSION NOT COMPLETED";
+  message.innerText="You need 8/8 to unlock the next mission. Review the answers and try again!";
+ }
 }
-
+goHome();
 </script>
-
 </body>
 </html>
