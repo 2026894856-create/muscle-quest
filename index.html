@@ -150,6 +150,11 @@ let completed=JSON.parse(localStorage.getItem("mqCompleted")||"[false,false,fals
 let currentMission=0,currentQuestion=0,points=0,answered=false;
 let dragMatches={};
 
+let wrongQuestions=[];
+let retryQueue=[];
+let retryPosition=0;
+let retryMode=false;
+
 function hideAll(){
  document.querySelectorAll(".card").forEach(x=>x.classList.add("hidden"));
 }
@@ -173,7 +178,13 @@ function showMissions(){
  });
 }
 function startMission(i){
- currentMission=i;currentQuestion=0;points=0;
+ currentMission=i;
+currentQuestion=0;
+points=0;
+wrongQuestions=[];
+retryQueue=[];
+retryPosition=0;
+retryMode=false;
  hideAll();
  document.getElementById("quiz").classList.remove("hidden");
  displayQuestion();
@@ -232,46 +243,100 @@ function buildDrag(q,area){
    dragMatches[i]=dragged;
    zone.innerText=q[2][dragged];
    zone.style.borderStyle="solid";
-   if(Object.keys(dragMatches).length===4){
-    let correct=q[4].every((v,index)=>dragMatches[index]===v);
-    document.getElementById("feedback").innerText=correct?
-     "✅ All matches correct!":"❌ Some matches are incorrect. Try again.";
-    document.getElementById("feedback").style.color=correct?"#65f0a0":"#ff9999";
-    if(correct){
+  
+if(Object.keys(dragMatches).length===4){
+ let correct=q[4].every((v,index)=>dragMatches[index]===v);
+ let feedback=document.getElementById("feedback");
+
+ if(correct){
   points++;
-  answered=true;
-  document.getElementById("next").classList.remove("hidden");
-}else{
-  dragMatches={};
-  setTimeout(()=>displayQuestion(),900);
+
+  if(retryMode){
+   let index=wrongQuestions.indexOf(currentQuestion);
+   if(index!==-1)wrongQuestions.splice(index,1);
+  }
+
+  feedback.innerText="✅ All matches correct!";
+  feedback.style.color="#65f0a0";
+ }else{
+  if(!wrongQuestions.includes(currentQuestion)){
+   wrongQuestions.push(currentQuestion);
+  }
+
+  feedback.innerText="❌ Incorrect matches. You can retry later!";
+  feedback.style.color="#ff9999";
+ }
+
+ answered=true;
+ document.getElementById("next").classList.remove("hidden");
 }
-    }
-  });
-  row.appendChild(label);row.appendChild(zone);targets.appendChild(row);
- });
- area.appendChild(targets);
+});
+row.appendChild(label);row.appendChild(zone);targets.appendChild(row);
+});
+area.appendChild(targets);
 }
 function checkAnswer(i){
  if(answered)return;
  answered=true;
+
  let q=missions[currentMission].questions[currentQuestion];
  let feedback=document.getElementById("feedback");
+
  if(i===q[3]){
   points++;
+
+  if(retryMode){
+   let index=wrongQuestions.indexOf(currentQuestion);
+   if(index!==-1)wrongQuestions.splice(index,1);
+  }
+
   feedback.innerText="✅ Correct! Well done!";
   feedback.style.color="#65f0a0";
  }else{
+  if(!wrongQuestions.includes(currentQuestion)){
+   wrongQuestions.push(currentQuestion);
+  }
+
   feedback.innerText="❌ Incorrect. Correct answer: "+q[2][q[3]];
   feedback.style.color="#ff9999";
  }
+
  document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
  document.getElementById("next").classList.remove("hidden");
 }
+
 function nextQuestion(){
- currentQuestion++;
- if(currentQuestion<8){displayQuestion();}
- else{finishMission();}
+ if(!retryMode){
+  currentQuestion++;
+
+  if(currentQuestion<8){
+   displayQuestion();
+  }else if(wrongQuestions.length>0){
+   retryMode=true;
+   retryQueue=wrongQuestions.slice();
+   retryPosition=0;
+   currentQuestion=retryQueue[0];
+   displayQuestion();
+  }else{
+   finishMission();
+  }
+ }else{
+  retryPosition++;
+
+  if(retryPosition<retryQueue.length){
+   currentQuestion=retryQueue[retryPosition];
+   displayQuestion();
+  }else if(wrongQuestions.length>0){
+   retryQueue=wrongQuestions.slice();
+   retryPosition=0;
+   currentQuestion=retryQueue[0];
+   displayQuestion();
+  }else{
+   finishMission();
+  }
+ }
 }
+  
 function finishMission(){
  hideAll();
  document.getElementById("result").classList.remove("hidden");
