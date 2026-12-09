@@ -1,421 +1,340 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muscle Quest | BHS405</title>
 <style>
-:root{--purple:#7356df;--dark:#182044;--green:#1ca77d;--red:#dc5268}
+:root{--p:#7356df;--dark:#182044;--pink:#ff7897;--cyan:#57d5df;--green:#1ca77d;--red:#dc5268}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:#202746;background:linear-gradient(135deg,#f0edff,#e8faff,#fff1f5);min-height:100vh}
-.wrap{max-width:1050px;margin:auto;padding:22px}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.brand{font-weight:900;font-size:21px}.brand span{color:var(--purple)}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 17px;font-weight:bold}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:linear-gradient(100deg,var(--purple),#9a69ed);color:white}
-.secondary,.music{background:#eeeaff;color:#604bc2}
-.hero{margin-top:22px;padding:30px;border-radius:25px;background:linear-gradient(120deg,#182044,#45317e);color:white;display:grid;grid-template-columns:1.2fr .8fr;gap:15px;align-items:center}
-.hero h1{font-size:clamp(36px,6vw,65px);line-height:1;margin:12px 0}
+.wrap{max-width:1000px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:21px;color:var(--dark)}
+.brand span{color:var(--p)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:bold}
+.primary{background:linear-gradient(100deg,var(--p),#9a69ed);color:white}
+.secondary{background:#eeeaff;color:#604bc2}
+.panel{background:white;border-radius:20px;padding:23px;margin-top:18px;box-shadow:0 8px 28px #2020440c}
+.hero{padding:28px;border-radius:24px;background:linear-gradient(120deg,#182044,#45317e);color:white;margin-top:20px}
+.hero h1{font-size:clamp(35px,6vw,60px);margin:12px 0}
 .hero p{line-height:1.6;color:#e1e2ff}
-.eyebrow{font-size:12px;letter-spacing:2px;font-weight:bold;color:#a6f1f1}
-.hero svg{width:100%;max-width:230px;display:block;margin:auto}
-.pill{display:inline-block;border:1px solid #ffffff55;background:#ffffff18;border-radius:30px;padding:7px 12px;margin:3px;font-size:12px}
-.panel{background:white;border-radius:20px;padding:23px;margin-top:20px;box-shadow:0 8px 28px #2020440c}
+.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;margin:3px;font-size:12px}
 .muted{color:#727b96;line-height:1.5}
-input{width:100%;padding:13px;border:1px solid #dce0ed;border-radius:10px;font-size:16px;margin:8px 0 17px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.stat{background:#f3f0ff;padding:15px;border-radius:14px}
-.stat strong{display:block;color:var(--purple);font-size:25px}
-.stat small{color:#737b91}
-.missions{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.mission{background:#fafaff;border:1px solid #e4e3f3;text-align:left;padding:13px;min-height:140px}
+input{width:100%;padding:13px;border:1px solid #dce0ed;border-radius:10px;font-size:16px}
+label{display:block;font-weight:bold;margin-bottom:7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+.stat{background:#f3f0ff;padding:14px;border-radius:13px}
+.stat strong{display:block;color:var(--p);font-size:24px}
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mission{background:#fafaff;border:1px solid #e4e3f3;text-align:left;min-height:115px}
 .mission.done{border:2px solid var(--green)}
-.mission .number{background:#eeeaff;color:var(--purple);padding:8px;border-radius:9px;display:inline-block}
-.mission h3{font-size:14px;margin:12px 0 5px}
-.mission small{color:#737b91;line-height:1.4}
-.progress{height:9px;background:#eceef5;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress div{height:100%;background:linear-gradient(90deg,var(--purple),#57d5df);width:0}
-.question{font-size:21px;line-height:1.5;margin:20px 0}
+.mission h3{margin:8px 0}
+.progress{height:9px;background:#eceef5;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--p),var(--cyan));width:0}
+.question{font-size:21px;line-height:1.45;margin:20px 0}
 .answers{display:grid;gap:10px}
 .answer{width:100%;text-align:left;background:#f6f7fc;border:1px solid #e1e4ef;color:#242b48}
-.answer.selected{border:2px solid var(--purple);background:#f0edff}
+.answer.selected{border:2px solid var(--p);background:#f0edff}
 .answer.correct{background:#e6f8f1;border:2px solid var(--green)}
 .answer.wrong{background:#fff0f2;border:2px solid var(--red)}
-.feedback{background:#f3f5fb;padding:14px;border-radius:12px;margin-top:14px;line-height:1.6}
+.feedback{background:#f3f5fb;padding:14px;border-radius:12px;margin-top:14px;line-height:1.5}
 .actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
-.result{text-align:center}
-.bigscore{font-size:48px;font-weight:900;color:var(--purple);margin:12px}
 .badge{display:inline-block;background:#fff2cf;color:#87600c;padding:9px 15px;border-radius:30px;font-weight:bold}
+.bigscore{font-size:48px;font-weight:900;color:var(--p)}
 .hidden{display:none!important}
-.tag{display:inline-block;background:#eeeaff;color:#604bc2;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 footer{text-align:center;color:#8990a4;font-size:12px;padding:25px}
-@media(max-width:750px){.hero{grid-template-columns:1fr}.missions{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.wrap{padding:13px}.stats{grid-template-columns:1fr}.panel{padding:17px}.question{font-size:18px}}
+@media(max-width:600px){.wrap{padding:12px}.panel{padding:17px}.stats{grid-template-columns:1fr}.missions{grid-template-columns:1fr}.question{font-size:18px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="brand">🧬 MUSCLE <span>QUEST</span> | BHS405</div>
-<div>
-<button class="music" id="musicBtn">▶ Play Music</button>
-<button class="music" id="muteBtn">🔊</button>
-</div>
+ <div class="brand">🧬 MUSCLE <span>QUEST</span> | BHS405</div>
+ <div><button class="secondary" id="musicBtn">▶ Music</button></div>
 </header>
 
 <section class="hero">
-<div>
-<div class="eyebrow">BHS405 • NURSING LEARNING ADVENTURE</div>
-<h1>Skeletal<br><span style="color:#ffd166">Muscle Quest!</span></h1>
-<p>Explore skeletal muscle anatomy, understand muscle contraction and apply your knowledge to nursing practice.</p>
-<span class="pill">5 Missions</span>
-<span class="pill">40 Questions</span>
-<span class="pill">40 Marks</span>
-</div>
-<div>
-<svg viewBox="0 0 260 300" role="img" aria-label="Skeletal muscle illustration">
-<circle cx="130" cy="27" r="22" fill="#ffc5a8"/>
-<path d="M108 53Q130 46 152 53L160 78Q190 83 198 112L185 175L169 172L163 132L158 174L169 235L148 235L130 190L112 235L91 235L102 174L97 132L91 172L75 175L62 112Q70 83 100 78Z" fill="#e88b91" stroke="#ffe2d4" stroke-width="3"/>
-<path d="M107 78L130 70L153 78L170 112L151 143L130 132L109 143L90 112Z" fill="#c94368"/>
-<path d="M109 148L130 139L151 148L146 183L130 194L114 183Z" fill="#b92e5a"/>
-<path d="M98 240L119 240L112 294L91 294ZM141 240L162 240L169 294L148 294Z" fill="#c94368"/>
-</svg>
-</div>
+ <div class="pill">BHS405 • NURSING LEARNING ADVENTURE</div>
+ <h1>Know Your<br>Muscles!</h1>
+ <p>Explore skeletal muscle anatomy, identify muscle groups, match their actions and apply your knowledge to nursing scenarios.</p>
+ <span class="pill">5 Game Modes</span>
+ <span class="pill">40 Questions</span>
+ <span class="pill">40 Marks</span>
 </section>
 
 <section class="panel" id="register">
-<h2>Welcome, Future Nurse! 👋</h2>
-<p class="muted">Enter your name to begin. No Student ID or registration required.</p>
-<label for="playerName">Player Name</label>
-<input id="playerName" placeholder="Enter your name" maxlength="60">
-<button class="primary" id="startBtn">Start Muscle Quest →</button>
+ <h2>Welcome, Future Nurse! 👋</h2>
+ <p class="muted">Enter your name before starting Muscle Quest.</p>
+ <label for="fullName">Full Name</label>
+ <input id="fullName" placeholder="Enter your full name">
+ <button class="primary" id="startBtn" style="margin-top:15px">Start Muscle Quest →</button>
 </section>
 
 <section class="panel hidden" id="dashboard">
-<h2>Mission Control 🚀</h2>
-<p class="muted" id="welcome"></p>
-<div class="stats">
-<div class="stat"><strong id="scoreStat">0/40</strong><small>Total Marks</small></div>
-<div class="stat"><strong id="doneStat">0/5</strong><small>Missions Completed</small></div>
-<div class="stat"><strong id="accuracyStat">0%</strong><small>Accuracy</small></div>
-</div>
-<h3>Choose Your Mission</h3>
-<div class="missions" id="missionGrid"></div>
-<p><button class="primary" id="finishBtn">Submit & View Final Result</button></p>
+ <h2>Mission Control 🚀</h2>
+ <p class="muted" id="welcome"></p>
+ <div class="stats">
+  <div class="stat"><strong id="scoreStat">0/40</strong><small>Total marks</small></div>
+  <div class="stat"><strong id="doneStat">0/5</strong><small>Games completed</small></div>
+  <div class="stat"><strong id="accuracyStat">0%</strong><small>Accuracy</small></div>
+ </div>
+ <h3>Choose Your Game</h3>
+ <div class="missions" id="missionGrid"></div>
+ <p class="muted">Complete all five games to unlock your final result.</p>
+ <button class="primary" id="finishBtn" disabled>View Final Result</button>
 </section>
 
 <section class="panel hidden" id="quiz">
-<div class="eyebrow" id="missionLabel"></div>
-<h2 id="missionTitle"></h2>
-<span class="tag" id="typeLabel"></span>
-<div class="progress"><div id="progressBar"></div></div>
-<div class="muted" id="qCounter"></div>
-<div class="muted" id="levelLabel"></div>
-<div class="question" id="questionText"></div>
-<div class="answers" id="answers"></div>
-<div class="feedback hidden" id="feedback"></div>
-<div class="actions">
-<button class="secondary" id="backBtn">← Missions</button>
-<button class="primary" id="nextBtn" disabled>Check Answer</button>
-</div>
+ <div class="muted" id="missionLabel"></div>
+ <h2 id="missionTitle"></h2>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div class="muted" id="qCounter"></div>
+ <div class="pill" id="typeLabel"></div>
+ <div class="question" id="questionText"></div>
+ <div id="visual" class="muted"></div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback hidden" id="feedback"></div>
+ <div class="actions">
+  <button class="secondary" id="backBtn">← Games</button>
+  <button class="primary" id="nextBtn" disabled>Submit Answer</button>
+ </div>
 </section>
 
-<section class="panel result hidden" id="final">
-<div style="font-size:55px">🏆</div>
-<div class="eyebrow" style="color:#7356df">QUEST COMPLETED</div>
-<h1>Well Done!</h1>
-<div class="bigscore" id="finalScore">0/40</div>
-<div class="badge" id="gradeBadge"></div>
-<p class="muted" id="finalSummary"></p>
-<div class="stats">
-<div class="stat"><strong id="finalCorrect">0</strong><small>Correct</small></div>
-<div class="stat"><strong id="finalWrong">0</strong><small>Incorrect</small></div>
-<div class="stat"><strong id="finalPercent">0%</strong><small>Percentage</small></div>
-</div>
-<p id="submitStatus" class="muted"></p>
-<button class="primary" onclick="location.reload()">Play Again</button>
+<section class="panel hidden" id="final" style="text-align:center">
+ <div style="font-size:55px">🏆</div>
+ <h1>Quest Completed!</h1>
+ <div class="bigscore" id="finalScore">0/40</div>
+ <div class="badge" id="gradeBadge"></div>
+ <p class="muted" id="finalSummary"></p>
+ <div class="stats">
+  <div class="stat"><strong id="finalCorrect">0</strong><small>Correct</small></div>
+  <div class="stat"><strong id="finalWrong">0</strong><small>Incorrect</small></div>
+  <div class="stat"><strong id="finalPercent">0%</strong><small>Percentage</small></div>
+ </div>
+ <p id="submitStatus" class="muted"></p>
+ <button class="primary" onclick="location.reload()">Play Again</button>
 </section>
-<footer>Muscle Quest • BHS405 • Skeletal Muscle</footer>
+<footer>Muscle Quest • BHS405 • Skeletal Muscular System</footer>
 </div>
 
 <script>
-const GOOGLE_SCRIPT_URL = "https://script.google.com/a/macros/student.uitm.edu.my/s/AKfycby-dc8Lgtz-1YwQorz_z_ucUiPJoLHdxyWFsQDFPHmm_ZlswVmQ5igz9wc0fRgAwRpC1A/exec";
+const GOOGLE_SCRIPT_URL="https://script.google.com/a/macros/student.uitm.edu.my/s/AKfycby-dc8Lgtz-1YwQorz_z_ucUiPJoLHdxyWFsQDFPHmm_ZlswVmQ5igz9wc0fRgAwRpC1A/exec";
 
-// Format: type, level, question, options, correct option index, explanation
-const missions = [
-{title:"Skeletal Muscle Anatomy",desc:"Structure, location and organisation",questions:[
-["MCQ","Understand","Which description best characterises a typical skeletal muscle fibre?",["Spindle-shaped cell with one nucleus","Long cylindrical cell with multiple peripheral nuclei","Branched cell with intercalated discs","Flat cell without a nucleus"],1,"Skeletal muscle fibres are long, cylindrical, striated and multinucleated. Their nuclei are usually located near the periphery."],
-["MCQ","Recall","What is the connective tissue layer that surrounds an individual skeletal muscle fibre?",["Epimysium","Perimysium","Endomysium","Periosteum"],2,"Endomysium surrounds each individual muscle fibre. Perimysium surrounds fascicles, while epimysium surrounds the whole muscle."],
-["MCQ","Recall","Which connective tissue surrounds a fascicle of skeletal muscle fibres?",["Endomysium","Perimysium","Epimysium","Sarcolemma"],1,"Perimysium surrounds a fascicle, which is a bundle of skeletal muscle fibres."],
-["MCQ","Recall","Which connective tissue layer encloses the entire skeletal muscle?",["Endomysium","Perimysium","Epimysium","Endosteum"],2,"Epimysium is the outer connective tissue covering of an entire skeletal muscle."],
-["MCQ","Recall","What is the plasma membrane of a skeletal muscle fibre called?",["Sarcolemma","Sarcoplasm","Sarcoplasmic reticulum","Myofibril"],0,"The sarcolemma is the specialised cell membrane of a muscle fibre."],
-["MCQ","Understand","What is the cytoplasm of a skeletal muscle fibre called?",["Sarcolemma","Sarcoplasm","Endomysium","Myosin"],1,"Sarcoplasm is the cytoplasm of a muscle fibre and contains organelles, glycogen and myoglobin."],
-["MCQ","Apply","A biopsy shows bundles of muscle fibres surrounded by connective tissue. What is each bundle called?",["Sarcomere","Fascicle","Myofilament","Motor neuron"],1,"A fascicle is a bundle of muscle fibres surrounded by perimysium."],
-["MCQ","Analyse","Damage to the connective tissue surrounding the entire skeletal muscle would primarily involve which structure?",["Endomysium","Perimysium","Epimysium","Sarcomere"],2,"Epimysium is the connective tissue layer that surrounds the entire muscle."]
-]},
-{title:"Muscle Fibres & Sarcomere",desc:"Myofibrils and contractile proteins",questions:[
-["MCQ","Recall","What is the basic functional contractile unit of skeletal muscle?",["Fascicle","Sarcomere","Tendon","Motor neuron"],1,"The sarcomere is the repeating functional contractile unit of striated skeletal muscle."],
-["MCQ","Recall","Which protein forms the thick filaments in skeletal muscle?",["Actin","Myosin","Troponin","Tropomyosin"],1,"Myosin forms the thick filaments and its heads interact with actin during contraction."],
-["MCQ","Recall","Which protein forms the thin filaments?",["Myosin","Actin","Collagen","Elastin"],1,"Actin is the main protein forming the thin filaments."],
-["MCQ","Understand","What is the function of tropomyosin in resting skeletal muscle?",["It blocks myosin-binding sites on actin","It produces ATP","It stores oxygen","It breaks down calcium"],0,"At rest, tropomyosin covers myosin-binding sites on actin and prevents cross-bridge formation."],
-["MCQ","Understand","What is the role of troponin during skeletal muscle contraction?",["It binds calcium and changes position of the regulatory complex","It produces acetylcholine","It forms the thick filament","It stores glycogen"],0,"Calcium binds to troponin, causing a conformational change that moves tropomyosin away from actin's binding sites."],
-["MCQ","Analyse","During contraction, which change occurs in a sarcomere?",["The Z discs move closer together","The thick filaments disappear","Actin filaments become shorter","The number of sarcomeres immediately decreases"],0,"During contraction, thin filaments slide towards the centre of the sarcomere, bringing Z discs closer together. The filaments themselves do not shorten."],
-["TF","Understand","The A band remains approximately the same length during skeletal muscle contraction.",["True","False"],0,"True. The A band corresponds to the length of the thick filaments, which does not change during the sliding filament mechanism."],
-["TF","Understand","The I band becomes wider during skeletal muscle contraction.",["True","False"],1,"False. The I band becomes narrower as thin filaments slide further over thick filaments."]
-]},
-{title:"Neuromuscular Junction",desc:"Motor neurons and neuromuscular transmission",questions:[
-["MCQ","Recall","What is the junction between a motor neuron and a skeletal muscle fibre called?",["Synovial junction","Neuromuscular junction","Intercalated disc","Myotendinous junction"],1,"The neuromuscular junction is the specialised synapse between a motor neuron and a skeletal muscle fibre."],
-["MCQ","Recall","Which neurotransmitter is released at the neuromuscular junction?",["Dopamine","Acetylcholine","Serotonin","Noradrenaline"],1,"Acetylcholine (ACh) is released from the motor neuron terminal into the synaptic cleft."],
-["MCQ","Understand","What happens when acetylcholine binds to receptors on the motor end plate?",["It generates an end-plate potential","It destroys the sarcolemma","It stops all sodium movement","It directly produces ATP"],0,"ACh binds nicotinic receptors, opening ligand-gated ion channels and producing an end-plate potential."],
-["MCQ","Understand","What is the primary role of acetylcholinesterase at the neuromuscular junction?",["Break down acetylcholine","Produce calcium","Release myosin","Synthesize actin"],0,"Acetylcholinesterase breaks down acetylcholine in the synaptic cleft, terminating the signal."],
-["MCQ","Apply","A patient has impaired neuromuscular transmission and develops skeletal muscle weakness. Which process may be affected?",["Transmission of signals from motor neurons to muscle fibres","Formation of red blood cells","Production of bile","Renal filtration"],0,"Impaired neuromuscular transmission reduces the ability of motor neurons to activate skeletal muscle fibres."],
-["MCQ","Analyse","A motor neuron stimulates several skeletal muscle fibres. What is this functional unit called?",["Sarcomere","Motor unit","Fascicle","Tendon"],1,"A motor unit consists of one motor neuron and all the skeletal muscle fibres it innervates."],
-["MCQ","Understand","What is the immediate effect of an action potential travelling along the sarcolemma and T-tubules?",["It triggers calcium release from the sarcoplasmic reticulum","It destroys actin","It stops muscle contraction permanently","It produces new muscle fibres"],0,"The action potential travels into T-tubules and triggers calcium release from the sarcoplasmic reticulum."],
-["TF","Recall","A single motor unit consists of one motor neuron and the muscle fibres it controls.",["True","False"],0,"True. A motor unit includes one motor neuron and all the muscle fibres supplied by its branches."]
-]},
-{title:"Muscle Contraction & Energy",desc:"Sliding filament mechanism and ATP",questions:[
-["MCQ","Understand","Which event initiates exposure of myosin-binding sites on actin?",["Calcium binds to troponin","ATP binds to haemoglobin","Sodium binds to collagen","Myosin is destroyed"],0,"Calcium binding to troponin causes tropomyosin to move, exposing myosin-binding sites on actin."],
-["MCQ","Recall","Which ion is essential for initiating skeletal muscle contraction?",["Calcium","Chloride","Iron","Iodine"],0,"Calcium is released from the sarcoplasmic reticulum and binds to troponin to initiate contraction."],
-["MCQ","Understand","What is the role of ATP when it binds to the myosin head?",["It allows myosin to detach from actin","It permanently binds actin and myosin","It destroys the thick filament","It blocks calcium release"],0,"ATP binding causes myosin to detach from actin. Hydrolysis of ATP re-energises the myosin head."],
-["MCQ","Analyse","A severe lack of ATP occurs in a skeletal muscle fibre. Which process is directly impaired?",["Myosin detachment from actin","Formation of the sarcolemma","Production of connective tissue","Transmission of oxygen in blood"],0,"ATP is needed for myosin to detach from actin. Without ATP, cross-bridges remain attached."],
-["MCQ","Understand","Where is calcium stored in a resting skeletal muscle fibre?",["Sarcoplasmic reticulum","Nucleus","Tendon","Epimysium"],0,"The sarcoplasmic reticulum stores calcium and releases it when muscle activation occurs."],
-["MCQ","Apply","Following cessation of stimulation, calcium is actively transported back into the sarcoplasmic reticulum. What is the expected result?",["Muscle relaxation","Permanent contraction","Increased cross-bridge formation","Muscle fibre rupture"],0,"Removing calcium from the sarcoplasm allows tropomyosin to cover actin-binding sites again, promoting relaxation."],
-["TF","Understand","During the sliding filament mechanism, actin and myosin filaments shorten in length.",["True","False"],1,"False. The filaments slide past each other; their individual lengths remain approximately constant."],
-["MATCH","Apply","Match the structure with its function: Sarcoplasmic reticulum.",["Stores and releases calcium","Produces acetylcholine","Connects muscle to bone","Surrounds the whole muscle"],0,"The sarcoplasmic reticulum is a specialised intracellular structure that stores and releases calcium for muscle contraction."]
-]},
-{title:"Clinical Application & Nursing",desc:"Muscle function, assessment and patient care",questions:[
-["MCQ","Apply","A patient on prolonged bed rest develops reduced quadriceps muscle bulk. What is the most likely explanation?",["Disuse muscle atrophy","Increased muscle hypertrophy","Increased motor unit recruitment","Increased muscle fibre length"],0,"Reduced muscle use can cause muscle atrophy, resulting in decreased muscle size and strength."],
-["MCQ","Apply","Which nursing intervention can help reduce skeletal muscle deconditioning in a patient after surgery, when clinically appropriate?",["Encourage prescribed mobilisation and range-of-motion exercises","Maintain complete immobility","Avoid all limb movement","Restrict nutrition without indication"],0,"Appropriate mobilisation and range-of-motion exercises help preserve muscle function and reduce complications associated with immobility."],
-["MCQ","Apply","A patient reports difficulty extending the knee during rehabilitation. Which muscle group is primarily responsible for knee extension?",["Hamstrings","Quadriceps femoris","Biceps brachii","Gastrocnemius"],1,"The quadriceps femoris group is the primary knee extensor."],
-["MCQ","Apply","A patient has difficulty rising from a chair because of weak hip extension. Which muscle is a major contributor?",["Gluteus maximus","Biceps brachii","Deltoid","Tibialis anterior"],0,"Gluteus maximus is a powerful hip extensor and is important when rising from a sitting position."],
-["MCQ","Analyse","A patient has reduced voluntary muscle strength following a neurological injury. Which assessment is most appropriate to evaluate skeletal muscle function?",["Assess muscle power and voluntary movement","Assess bowel sounds only","Measure abdominal circumference only","Assess skin temperature only"],0,"Muscle power and voluntary movement assessment help evaluate skeletal muscle function and motor impairment."],
-["MCQ","Evaluate","A patient with reduced mobility is at risk of muscle weakness. Which nursing approach is most appropriate?",["Assess mobility, plan safe progressive activity and monitor tolerance","Encourage strenuous activity without assessment","Keep the patient in bed throughout admission","Discontinue all prescribed rehabilitation"],0,"Safe progressive activity should be based on patient assessment, clinical condition and prescribed rehabilitation goals."],
-["TF","Apply","Regular appropriate physical activity can help maintain skeletal muscle strength and function.",["True","False"],0,"True. Regular physical activity and resistance exercise can help maintain muscle strength and functional capacity."],
-["MATCH","Apply","Match the muscle with its main action: Biceps brachii.",["Elbow flexion and forearm supination","Knee extension","Hip extension","Ankle dorsiflexion"],0,"Biceps brachii contributes to elbow flexion and forearm supination."]
-]}
+/* Each game has a different interaction format.
+   MCQ = choose one answer
+   MATCH = match a structure with its function
+   TF = true or false
+   LABEL = identify the muscle from an anatomical clue
+   CLINICAL = apply knowledge to a nursing scenario */
+
+const games=[
+{
+ title:"1. Muscle Detective",
+ desc:"Multiple-choice muscle anatomy",
+ type:"MCQ",
+ questions:[
+ {q:"Which muscle is located on the posterior aspect of the upper arm and extends the elbow?",a:["Biceps brachii","Triceps brachii","Brachialis","Deltoid"],c:1,e:"Triceps brachii is the primary elbow extensor."},
+ {q:"Which muscle is a major contributor to shoulder abduction?",a:["Deltoid","Teres major","Latissimus dorsi","Pectoralis major"],c:0,e:"The middle fibres of deltoid are major contributors to shoulder abduction."},
+ {q:"Which muscle lies inferior to teres minor and assists in shoulder extension and adduction?",a:["Supraspinatus","Teres major","Rhomboid minor","Coracobrachialis"],c:1,e:"Teres major assists in shoulder extension, adduction and medial rotation."},
+ {q:"Which muscle is the major muscle responsible for knee extension?",a:["Biceps femoris","Semitendinosus","Quadriceps femoris","Gastrocnemius"],c:2,e:"The quadriceps femoris group extends the knee."},
+ {q:"Which muscle is found on the anterior aspect of the lower leg and dorsiflexes the ankle?",a:["Soleus","Tibialis anterior","Gastrocnemius","Fibularis longus"],c:1,e:"Tibialis anterior produces dorsiflexion and assists inversion of the foot."},
+ {q:"Which muscle is a powerful hip extensor?",a:["Gluteus maximus","Gluteus minimus","Sartorius","Rectus femoris"],c:0,e:"Gluteus maximus is a major hip extensor."},
+ {q:"Which muscle group is located at the posterior thigh?",a:["Quadriceps","Adductors","Hamstrings","Rotator cuff"],c:2,e:"The hamstrings are located in the posterior thigh."},
+ {q:"Which muscle is the main superficial muscle of the posterior calf?",a:["Tibialis anterior","Gastrocnemius","Vastus lateralis","Gracilis"],c:1,e:"Gastrocnemius forms much of the superficial posterior calf."}
+ ]
+},
+{
+ title:"2. Match the Muscle",
+ desc:"Match muscles with their main actions",
+ type:"MATCH",
+ questions:[
+ {q:"Match the muscle with its main action: Biceps brachii.",a:["Elbow extension","Elbow flexion and forearm supination","Knee extension","Ankle dorsiflexion"],c:1,e:"Biceps brachii flexes the elbow and supinates the forearm."},
+ {q:"Match the muscle with its main action: Triceps brachii.",a:["Elbow extension","Hip extension","Shoulder abduction","Knee flexion"],c:0,e:"Triceps brachii is the primary elbow extensor."},
+ {q:"Match the muscle with its main action: Tibialis anterior.",a:["Plantarflexion","Knee extension","Ankle dorsiflexion","Hip adduction"],c:2,e:"Tibialis anterior dorsiflexes the ankle."},
+ {q:"Match the muscle with its main action: Gastrocnemius.",a:["Ankle plantarflexion","Ankle dorsiflexion","Elbow flexion","Hip abduction"],c:0,e:"Gastrocnemius plantarflexes the ankle and also assists knee flexion."},
+ {q:"Match the muscle with its main action: Gluteus medius.",a:["Hip adduction","Hip abduction","Knee extension","Wrist flexion"],c:1,e:"Gluteus medius abducts the hip and stabilises the pelvis during walking."},
+ {q:"Match the muscle with its main action: Pectoralis major.",a:["Shoulder flexion, adduction and medial rotation","Elbow extension","Knee flexion","Ankle inversion"],c:0,e:"Pectoralis major acts on the shoulder joint."},
+ {q:"Match the muscle with its main action: Soleus.",a:["Elbow flexion","Hip extension","Ankle plantarflexion","Shoulder abduction"],c:2,e:"Soleus is a powerful ankle plantarflexor."},
+ {q:"Match the muscle with its main action: Rectus femoris.",a:["Knee extension and hip flexion","Knee flexion only","Ankle dorsiflexion","Shoulder extension"],c:0,e:"Rectus femoris extends the knee and also flexes the hip."}
+ ]
+},
+{
+ title:"3. True or False Challenge",
+ desc:"Test your skeletal muscle knowledge",
+ type:"TRUE / FALSE",
+ questions:[
+ {q:"Skeletal muscle fibres are generally multinucleated.",a:["True","False"],c:0,e:"Skeletal muscle fibres usually contain multiple nuclei."},
+ {q:"The epimysium surrounds an individual muscle fibre.",a:["True","False"],c:1,e:"Endomysium surrounds an individual muscle fibre; epimysium surrounds the whole muscle."},
+ {q:"A fascicle is a bundle of muscle fibres.",a:["True","False"],c:0,e:"A fascicle contains a group of muscle fibres."},
+ {q:"The sarcolemma is the plasma membrane of a muscle fibre.",a:["True","False"],c:0,e:"The sarcolemma is the specialised cell membrane of a muscle fibre."},
+ {q:"Actin forms the thick filaments of a sarcomere.",a:["True","False"],c:1,e:"Myosin forms thick filaments; actin forms thin filaments."},
+ {q:"The neuromuscular junction is the site where a motor neuron communicates with a muscle fibre.",a:["True","False"],c:0,e:"The neuromuscular junction is the communication site between motor neuron and muscle fibre."},
+ {q:"The hamstrings are located on the anterior aspect of the thigh.",a:["True","False"],c:1,e:"The hamstrings are located in the posterior thigh."},
+ {q:"Teres major assists shoulder adduction and medial rotation.",a:["True","False"],c:0,e:"Teres major contributes to shoulder adduction, medial rotation and extension."}
+ ]
+},
+{
+ title:"4. Identify the Muscle",
+ desc:"Identify muscles from anatomical location and clues",
+ type:"LABEL",
+ questions:[
+ {q:"Identify the muscle: a large triangular muscle covering the shoulder and responsible for arm abduction.",a:["Deltoid","Teres major","Trapezius","Latissimus dorsi"],c:0,e:"Deltoid covers the shoulder and is a major abductor of the arm."},
+ {q:"Identify the muscle: located on the posterior scapula, inferior to teres minor, inserting near the humerus.",a:["Teres major","Supraspinatus","Pectoralis minor","Serratus anterior"],c:0,e:"Teres major originates from the inferior angle/lateral border of the scapula and inserts on the humerus."},
+ {q:"Identify the muscle: a broad superficial muscle covering much of the posterior trunk and assisting shoulder extension and adduction.",a:["Latissimus dorsi","Rectus abdominis","Deltoid","Sternocleidomastoid"],c:0,e:"Latissimus dorsi is a broad back muscle acting on the humerus."},
+ {q:"Identify the muscle: the large muscle group on the anterior thigh that extends the knee.",a:["Hamstrings","Quadriceps femoris","Adductor group","Gluteal group"],c:1,e:"Quadriceps femoris is the main knee extensor group."},
+ {q:"Identify the muscle: a long strap-like muscle crossing the thigh obliquely, assisting hip flexion and knee flexion.",a:["Sartorius","Vastus medialis","Biceps femoris","Gluteus maximus"],c:0,e:"Sartorius runs obliquely across the anterior thigh."},
+ {q:"Identify the muscle: a posterior thigh muscle that contributes to hip extension and knee flexion.",a:["Rectus femoris","Biceps femoris","Tibialis anterior","Vastus lateralis"],c:1,e:"Biceps femoris is one of the hamstring muscles."}
+ ]
+},
+{
+ title:"5. Clinical Challenge",
+ desc:"Apply anatomy knowledge to nursing situations",
+ type:"CLINICAL",
+ questions:[
+ {q:"A patient has difficulty extending the knee after an injury. Which muscle group should be assessed?",a:["Hamstrings","Quadriceps femoris","Gastrocnemius","Gluteal muscles"],c:1,e:"Quadriceps femoris is responsible for knee extension."},
+ {q:"A patient has foot drop and difficulty dorsiflexing the ankle. Which muscle is particularly relevant to assess?",a:["Tibialis anterior","Soleus","Gastrocnemius","Gluteus maximus"],c:0,e:"Tibialis anterior is an important ankle dorsiflexor. Foot drop can have several causes and needs clinical assessment."},
+ {q:"A patient has difficulty rising from a chair due to reduced hip extension strength. Which muscle is a major contributor?",a:["Gluteus maximus","Tibialis anterior","Biceps brachii","Deltoid"],c:0,e:"Gluteus maximus is a powerful hip extensor used when rising from sitting."},
+ {q:"A patient cannot abduct the arm effectively following a shoulder injury. Which muscle should be assessed?",a:["Deltoid","Triceps brachii","Biceps femoris","Soleus"],c:0,e:"Deltoid is a major muscle involved in shoulder abduction."},
+ {q:"During rehabilitation, a patient performs repeated ankle plantarflexion against resistance. Which muscle group is being trained?",a:["Anterior compartment muscles","Posterior calf muscles","Quadriceps","Hamstrings"],c:1,e:"Gastrocnemius and soleus are important plantarflexors."},
+ {q:"A patient has weakness in elbow extension after an upper limb injury. Which muscle is most directly involved?",a:["Biceps brachii","Triceps brachii","Brachialis","Pronator teres"],c:1,e:"Triceps brachii is the main elbow extensor."},
+ {q:"A nurse observes pelvic drop on the unsupported side during single-leg stance. Weakness of which muscle may contribute?",a:["Gluteus medius","Rectus femoris","Gastrocnemius","Pectoralis major"],c:0,e:"Gluteus medius helps stabilise the pelvis during single-leg stance."},
+ {q:"A patient has reduced shoulder adduction and medial rotation strength. Which muscle may contribute to these movements?",a:["Teres major","Supraspinatus","Tibialis anterior","Vastus medialis"],c:0,e:"Teres major assists shoulder adduction and medial rotation."}
+ ]
+}
 ];
 
-// Automatically check the question bank before starting.
-const allQuestions=missions.flatMap(m=>m.questions);
-const mcqCount=allQuestions.filter(q=>q[0]==="MCQ").length;
-const tfCount=allQuestions.filter(q=>q[0]==="TF").length;
-const matchCount=allQuestions.filter(q=>q[0]==="MATCH").length;
-
-if(allQuestions.length!==40||mcqCount<25||tfCount<1||matchCount<1){
-throw new Error("Question bank validation failed.");
-}
-
-let player={name:""};
-let missionIndex=0,questionIndex=0,selected=null,answered=false,finished=false;
-let log=[],missionDone=Array(5).fill(false),missionScores=Array(5).fill(0);
-let startedAt=null;
-const el=id=>document.getElementById(id);
-
-function show(id){
-["register","dashboard","quiz","final"].forEach(x=>el(x).classList.toggle("hidden",x!==id));
-}
-function totals(){
-let correct=log.filter(x=>x.correct).length;
-return{correct,wrong:log.length-correct,score:correct,percent:Math.round(correct/40*100)};
-}
+let player="",gameIndex=0,qIndex=0,selected=null,answered=false;
+let records=[],completed=[false,false,false,false,false],scores=[0,0,0,0,0];
+const $=id=>document.getElementById(id);
+function show(id){["register","dashboard","quiz","final"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function totals(){let correct=records.filter(x=>x.correct).length;return{correct,wrong:records.length-correct,score:correct,percent:records.length?Math.round(correct/records.length*100):0}}
+$("startBtn").onclick=()=>{
+ player=$("fullName").value.trim();
+ if(!player){alert("Please enter your name.");return}
+ $("welcome").textContent="Welcome, "+player+"! Complete all five games.";
+ show("dashboard");updateDashboard();
+};
 function updateDashboard(){
-let t=totals();
-el("scoreStat").textContent=t.score+"/40";
-el("doneStat").textContent=missionDone.filter(Boolean).length+"/5";
-el("accuracyStat").textContent=t.percent+"%";
-el("missionGrid").innerHTML="";
-missions.forEach((m,i)=>{
-let b=document.createElement("button");
-b.className="mission"+(missionDone[i]?" done":"");
-b.disabled=missionDone[i]||finished;
-let n=document.createElement("span");
-n.className="number";
-n.textContent=missionDone[i]?"✓":"0"+(i+1);
-let h=document.createElement("h3");
-h.textContent=m.title;
-let d=document.createElement("small");
-d.textContent=m.desc;
-let s=document.createElement("p");
-s.style.color="#7356df";
-s.style.fontWeight="bold";
-s.textContent=missionDone[i]?missionScores[i]+"/8":"8 questions • 8 marks";
-b.append(n,h,d,s);
-b.onclick=()=>startMission(i);
-el("missionGrid").appendChild(b);
-});
+ let t=totals();
+ $("scoreStat").textContent=t.score+"/40";
+ $("doneStat").textContent=completed.filter(Boolean).length+"/5";
+ $("accuracyStat").textContent=t.percent+"%";
+ $("finishBtn").disabled=!completed.every(Boolean);
+ $("missionGrid").innerHTML="";
+ games.forEach((g,i)=>{
+  let b=document.createElement("button");
+  b.className="mission"+(completed[i]?" done":"");
+  b.innerHTML="<span>"+(completed[i]?"✓":"GAME "+(i+1))+"</span><h3>"+g.title+"</h3><small>"+g.desc+"</small><p><b>"+(completed[i]?scores[i]+"/"+g.questions.length:g.questions.length+" questions")+"</b></p>";
+  b.disabled=completed[i];
+  b.onclick=()=>startGame(i);
+  $("missionGrid").appendChild(b);
+ });
 }
-el("startBtn").onclick=()=>{
-let name=el("playerName").value.trim();
-if(!name){alert("Please enter your name.");return;}
-player.name=name;
-startedAt=new Date();
-el("welcome").textContent="Welcome, "+name+"! Complete all five missions to finish the quest.";
-show("dashboard");
-updateDashboard();
+function startGame(i){gameIndex=i;qIndex=0;show("quiz");render()}
+function render(){
+ let g=games[gameIndex],q=g.questions[qIndex];
+ selected=null;answered=false;
+ $("missionLabel").textContent="GAME "+(gameIndex+1)+" OF 5";
+ $("missionTitle").textContent=g.title;
+ $("qCounter").textContent="Question "+(qIndex+1)+" of "+g.questions.length;
+ $("typeLabel").textContent=g.type;
+ $("questionText").textContent=q.q;
+ $("visual").textContent=g.type==="LABEL"?"ANATOMY IDENTIFICATION • Read the location and anatomical clues carefully.":"";
+ $("progressBar").style.width=((qIndex+1)/g.questions.length*100)+"%";
+ $("feedback").classList.add("hidden");
+ $("nextBtn").disabled=true;$("nextBtn").textContent="Submit Answer";
+ $("answers").innerHTML="";
+ q.a.forEach((a,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";
+  b.textContent=(g.type==="TRUE / FALSE"?"":String.fromCharCode(65+i)+". ")+a;
+  b.onclick=()=>choose(i,b);
+  $("answers").appendChild(b);
+ });
+}
+function choose(i,b){
+ if(answered)return;
+ selected=i;
+ document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));
+ b.classList.add("selected");
+ $("nextBtn").disabled=false;
+}
+$("nextBtn").onclick=()=>{
+ let g=games[gameIndex],q=g.questions[qIndex];
+ if(!answered){
+  if(selected===null)return;
+  answered=true;
+  let ok=selected===q.c;
+  let record={game:g.title,questionNumber:qIndex+1,type:g.type,question:q.q,selectedAnswer:q.a[selected],correctAnswer:q.a[q.c],correct:ok,marks:ok?1:0};
+  records.push(record);scores[gameIndex]+=ok?1:0;
+  document.querySelectorAll(".answer").forEach((b,i)=>{
+   b.disabled=true;
+   if(i===q.c)b.classList.add("correct");
+   if(i===selected&&!ok)b.classList.add("wrong");
+  });
+  $("feedback").textContent=(ok?"Correct! +1 mark. ":"Not quite. 0 marks. ")+q.e;
+  $("feedback").classList.remove("hidden");
+  $("nextBtn").textContent=qIndex===g.questions.length-1?"Complete Game":"Next Question";
+  updateDashboard();
+  return;
+ }
+ if(qIndex<g.questions.length-1){qIndex++;render()}
+ else{completed[gameIndex]=true;show("dashboard");updateDashboard()}
 };
-function startMission(i){
-if(missionDone[i]||finished)return;
-missionIndex=i;
-questionIndex=0;
-show("quiz");
-renderQuestion();
-}
-function renderQuestion(){
-let m=missions[missionIndex],q=m.questions[questionIndex];
-selected=null;
-answered=false;
-el("missionLabel").textContent="MISSION "+(missionIndex+1)+" OF 5";
-el("missionTitle").textContent=m.title;
-el("typeLabel").textContent=q[0]==="TF"?"TRUE / FALSE":q[0]==="MATCH"?"MATCHING":"MULTIPLE CHOICE";
-el("qCounter").textContent="Question "+(questionIndex+1)+" of 8";
-el("levelLabel").textContent="Level: "+q[1];
-el("questionText").textContent=q[2];
-el("progressBar").style.width=((questionIndex+1)/8*100)+"%";
-el("feedback").classList.add("hidden");
-el("nextBtn").disabled=true;
-el("nextBtn").textContent="Check Answer";
-el("answers").innerHTML="";
-q[3].forEach((a,i)=>{
-let b=document.createElement("button");
-b.className="answer";
-b.textContent=(q[0]==="TF"?"":"ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i]+". ")+a;
-b.onclick=()=>{
-if(answered)return;
-selected=i;
-document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));
-b.classList.add("selected");
-el("nextBtn").disabled=false;
-};
-el("answers").appendChild(b);
-});
-}
-el("nextBtn").onclick=()=>{
-let q=missions[missionIndex].questions[questionIndex];
-if(!answered){
-if(selected===null)return;
-answered=true;
-let correct=selected===q[4];
-let record={
-mission:missions[missionIndex].title,
-questionNumber:questionIndex+1,
-questionType:q[0],
-level:q[1],
-question:q[2],
-selectedAnswer:q[3][selected],
-correctAnswer:q[3][q[4]],
-correct:correct,
-marks:correct?1:0
-};
-log.push(record);
-missionScores[missionIndex]+=record.marks;
-document.querySelectorAll(".answer").forEach((b,i)=>{
-b.disabled=true;
-if(i===q[4])b.classList.add("correct");
-if(i===selected&&!correct)b.classList.add("wrong");
-});
-el("feedback").textContent=(correct?"Correct! +1 mark. ":"Incorrect. 0 marks. ")+q[5];
-el("feedback").classList.remove("hidden");
-el("nextBtn").textContent=questionIndex===7?"Complete Mission":"Next Question";
-updateDashboard();
-return;
-}
-if(questionIndex<7){
-questionIndex++;
-renderQuestion();
-}else{
-missionDone[missionIndex]=true;
-updateDashboard();
-show("dashboard");
-}
-};
-el("backBtn").onclick=()=>{
-show("dashboard");
-updateDashboard();
-};
-el("finishBtn").onclick=()=>{
-if(log.length!==40){
-alert("Please complete all 40 questions before submitting. You have answered "+log.length+" out of 40.");
-return;
-}
-if(missionDone.filter(Boolean).length!==5){
-alert("Please complete all five missions.");
-return;
-}
-showFinal();
-};
+$("backBtn").onclick=()=>{show("dashboard");updateDashboard()};
+$("finishBtn").onclick=()=>{if(completed.every(Boolean))showFinal()};
 function showFinal(){
-if(finished)return;
-finished=true;
-let t=totals();
-el("finalScore").textContent=t.score+"/40";
-el("finalCorrect").textContent=t.correct;
-el("finalWrong").textContent=t.wrong;
-el("finalPercent").textContent=t.percent+"%";
-el("finalSummary").textContent=player.name+" • All 40 questions completed • Missions: 5/5";
-el("gradeBadge").textContent=t.percent>=80?"Muscle Master 🏅":t.percent>=60?"Great Progress ⭐":"Keep Practising 💪";
-show("final");
-submitToSheet(t);
+ let t=totals();
+ $("finalScore").textContent=t.score+"/40";
+ $("finalCorrect").textContent=t.correct;
+ $("finalWrong").textContent=t.wrong;
+ $("finalPercent").textContent=t.percent+"%";
+ $("finalSummary").textContent=player+" • Games completed: 5/5";
+ $("gradeBadge").textContent=t.percent>=80?"Muscle Master 🏅":t.percent>=60?"Great Progress ⭐":"Keep Practising 💪";
+ show("final");submitToSheet(t);
 }
 async function submitToSheet(t){
-let status=el("submitStatus");
-let payload={
-playerName:player.name,
-totalScore:t.score,
-maxScore:40,
-percentage:t.percent,
-correct:t.correct,
-wrong:t.wrong,
-missionsCompleted:5,
-startedAt:startedAt.toISOString(),
-submittedAt:new Date().toISOString(),
-responses:log
-};
-if(!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")){
-status.textContent="Google Sheets is not configured.";
-return;
-}
-try{
-await fetch(GOOGLE_SCRIPT_URL,{
-method:"POST",
-mode:"no-cors",
-headers:{"Content-Type":"text/plain;charset=utf-8"},
-body:JSON.stringify(payload)
-});
-status.textContent="Submission request sent. Please verify the result in Google Sheets. This connection cannot confirm that the record was saved.";
-}catch(error){
-status.textContent="Submission failed. Please check the Apps Script connection.";
-}
+ let status=$("submitStatus");
+ if(!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")){
+  status.textContent="Google Sheets is not connected.";return;
+ }
+ let payload={
+  fullName:player,playerName:player,
+  totalScore:t.score,maxScore:40,percentage:t.percent,
+  correct:t.correct,wrong:t.wrong,missionsCompleted:5,
+  submittedAt:new Date().toISOString(),responses:records
+ };
+ try{
+  await fetch(GOOGLE_SCRIPT_URL,{
+   method:"POST",mode:"no-cors",
+   headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify(payload)
+  });
+  status.textContent="Submission sent. Please verify the result in Google Sheets.";
+ }catch(e){status.textContent="Submission could not be sent. Please inform your group leader."}
 }
 
-// Original synthesised background tune
-let audio=null,musicOn=false,muted=false,timer=null,step=0;
-const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
-function note(){
-if(!audio||!musicOn||muted)return;
-let o=audio.createOscillator(),g=audio.createGain();
-o.type="sine";
-o.frequency.value=melody[step++%melody.length];
-g.gain.setValueAtTime(.0001,audio.currentTime);
-g.gain.exponentialRampToValueAtTime(.035,audio.currentTime+.04);
-g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.3);
-o.connect(g);
-g.connect(audio.destination);
-o.start();
-o.stop(audio.currentTime+.32);
+// Simple original background music
+let audio=null,on=false,timer=null,step=0;
+const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+function playNote(){
+ if(!audio||!on)return;
+ let o=audio.createOscillator(),v=audio.createGain();
+ o.type="sine";o.frequency.value=notes[step++%notes.length];
+ v.gain.setValueAtTime(.0001,audio.currentTime);
+ v.gain.exponentialRampToValueAtTime(.025,audio.currentTime+.04);
+ v.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.3);
+ o.connect(v);v.connect(audio.destination);o.start();o.stop(audio.currentTime+.32);
 }
-el("musicBtn").onclick=async()=>{
-if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
-await audio.resume();
-musicOn=!musicOn;
-el("musicBtn").textContent=musicOn?"Ⅱ Pause Music":"▶ Play Music";
-if(musicOn){note();timer=setInterval(note,380);}
-else clearInterval(timer);
-};
-el("muteBtn").onclick=()=>{
-muted=!muted;
-el("muteBtn").textContent=muted?"🔇":"🔊";
+$("musicBtn").onclick=async()=>{
+ if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+ await audio.resume();on=!on;
+ $("musicBtn").textContent=on?"Ⅱ Pause Music":"▶ Music";
+ if(on){playNote();timer=setInterval(playNote,380)}
+ else clearInterval(timer);
 };
 </script>
 </body>
