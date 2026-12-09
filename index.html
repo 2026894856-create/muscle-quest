@@ -4,356 +4,562 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muscle Quest</title>
+<title>Muscle Quest | Nursing Anatomy & Physiology</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#071629;color:white;font-family:Arial;text-align:center}
-header{padding:22px;color:#00d9ff;font-weight:bold;letter-spacing:3px}
-.card{max-width:760px;width:94%;margin:25px auto;padding:28px 18px;background:linear-gradient(145deg,#123c60,#10243c);border:1px solid #17618b;border-radius:22px}
-h1{font-size:36px}h2{color:#00d9ff}
-p{color:#d0dfeb;line-height:1.6}
-button{background:#00c8ed;color:#071629;border:0;padding:14px 22px;border-radius:25px;font-weight:bold;cursor:pointer;margin:8px}
-button:hover{background:#ffd166}
-button:disabled{opacity:.4;cursor:not-allowed}
-.option{display:block;width:95%;max-width:480px;margin:12px auto}
-.hidden{display:none}
-#feedback{font-weight:bold;min-height:28px}
-.progress{height:10px;background:#29445d;border-radius:20px;overflow:hidden;margin:18px}
-#bar{height:100%;background:#00d9ff;width:0}
-.mission{display:block;width:95%;max-width:500px;margin:12px auto;text-align:left}
-.small{font-size:13px;color:#a9c2d8}
-.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:12px auto;max-width:540px}
-.draggable{background:#17618b;padding:13px;border-radius:10px;cursor:grab;touch-action:none}
-.dropzone{border:2px dashed #00c8ed;border-radius:10px;padding:13px;min-height:48px;color:#d0dfeb}
-.dragitem{display:inline-block;background:#17618b;padding:12px;margin:6px;border-radius:10px;cursor:grab;touch-action:none}
-footer{padding:25px;color:#8ba5bd;font-size:12px}
+:root {
+  --bg:#081321;
+  --panel:#12243a;
+  --panel2:#192f49;
+  --cyan:#43d9e8;
+  --gold:#ffc857;
+  --green:#5de0a0;
+  --red:#ff7474;
+  --white:#f4f8ff;
+  --muted:#a8b8ca;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(145deg,#07111e,#10263c);
+  color:var(--white);
+  min-height:100vh;
+}
+button,input { font:inherit; }
+button {
+  border:0;
+  border-radius:12px;
+  padding:13px 20px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+button:hover { transform:translateY(-2px); }
+button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+.primary { background:var(--cyan); color:#071321; }
+.secondary { background:#29445e; color:white; }
+.gold { background:var(--gold); color:#18202a; }
+.danger { background:var(--red); color:#241010; }
+.container { width:min(920px,94%); margin:auto; padding:28px 0 55px; }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:28px; }
+.logo { font-size:20px; font-weight:900; letter-spacing:1px; }
+.logo span { color:var(--cyan); }
+.tag { color:var(--muted); font-size:12px; text-align:right; }
+.card {
+  background:rgba(18,36,58,.96);
+  border:1px solid rgba(110,190,220,.17);
+  border-radius:20px;
+  padding:26px;
+  box-shadow:0 14px 40px rgba(0,0,0,.2);
+}
+.hero { text-align:center; padding:45px 25px; }
+.hero h1 { font-size:clamp(32px,7vw,55px); margin:10px 0; }
+.hero h1 span { color:var(--cyan); }
+.hero p { color:var(--muted); line-height:1.7; max-width:620px; margin:12px auto 25px; }
+.eyebrow { color:var(--gold); font-size:12px; font-weight:800; letter-spacing:2px; }
+input {
+  width:100%; padding:14px; border-radius:10px;
+  border:1px solid #3b5872; background:#091827; color:white;
+  margin:7px 0 15px; outline:none;
+}
+input:focus { border-color:var(--cyan); }
+label { display:block; text-align:left; color:var(--muted); font-size:13px; }
+.form-wrap { max-width:400px; margin:25px auto 0; }
+.form-wrap button { width:100%; }
+.hidden { display:none !important; }
+.section-title { margin:0 0 8px; font-size:26px; }
+.sub { color:var(--muted); margin:0 0 22px; line-height:1.6; }
+.mission-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+.mission {
+  background:var(--panel2); padding:20px; border-radius:16px;
+  border:1px solid #2b4964; text-align:left; color:white; width:100%;
+}
+.mission.locked { opacity:.45; cursor:not-allowed; }
+.mission .number { color:var(--gold); font-size:12px; font-weight:800; }
+.mission h3 { margin:10px 0 7px; font-size:18px; }
+.mission p { color:var(--muted); font-size:13px; line-height:1.5; min-height:38px; }
+.progress-wrap { height:9px; background:#263d53; border-radius:20px; overflow:hidden; margin:15px 0; }
+.progress { height:100%; width:0; background:var(--cyan); transition:.3s; }
+.topline { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; gap:10px; }
+.question { font-size:clamp(18px,3.5vw,23px); line-height:1.5; margin:22px 0; }
+.question-type { color:var(--gold); font-size:12px; font-weight:800; letter-spacing:1px; }
+.options { display:grid; gap:11px; }
+.option {
+  width:100%; text-align:left; color:white; background:#1b344e;
+  border:1px solid #35536d; padding:15px; line-height:1.45;
+}
+.option.selected { border:2px solid var(--cyan); background:#1a4253; }
+.option.correct { border:2px solid var(--green); }
+.option.wrong { border:2px solid var(--red); }
+.feedback { margin-top:18px; padding:15px; border-radius:12px; line-height:1.6; }
+.feedback.good { background:rgba(93,224,160,.12); border:1px solid var(--green); }
+.feedback.bad { background:rgba(255,116,116,.12); border:1px solid var(--red); }
+.actions { display:flex; justify-content:space-between; gap:10px; margin-top:22px; flex-wrap:wrap; }
+.actions button { flex:1; }
+.match-list { display:grid; gap:12px; }
+.match-row {
+  display:grid; grid-template-columns:1fr 1.2fr; gap:10px;
+  align-items:center; background:#1b344e; padding:13px; border-radius:12px;
+}
+.match-row strong { font-size:14px; line-height:1.4; }
+.match-row select {
+  width:100%; padding:11px; background:#091827; color:white;
+  border:1px solid #52718b; border-radius:9px;
+}
+.result { text-align:center; padding:35px 20px; }
+.score { font-size:60px; font-weight:900; color:var(--cyan); margin:15px; }
+.small { font-size:12px; color:var(--muted); line-height:1.6; }
+footer { text-align:center; color:#71869b; font-size:11px; margin-top:28px; }
+@media(max-width:520px) {
+  .card { padding:19px; }
+  .match-row { grid-template-columns:1fr; }
+  header { align-items:flex-start; }
+}
 </style>
 </head>
 <body>
+<div class="container">
+  <header>
+    <div class="logo">MUSCLE <span>QUEST</span></div>
+    <div class="tag">BHS405<br>ANATOMY & PHYSIOLOGY</div>
+  </header>
 
-<header>MUSCLE QUEST</header>
+  <section id="home" class="card hero">
+    <div class="eyebrow">UITM • NURSING DEGREE CHALLENGE</div>
+    <h1>MASTER THE <span>MUSCLES</span></h1>
+    <p>
+      Explore skeletal muscle anatomy, understand physiological mechanisms
+      and apply your knowledge to clinical nursing scenarios.
+    </p>
+    <div class="form-wrap">
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" placeholder="Enter your full name">
+      <label for="studentClass">Class / Group</label>
+      <input id="studentClass" type="text" placeholder="e.g. NURSING 1A">
+      <button class="primary" onclick="startAdventure()">START ADVENTURE →</button>
+      <p class="small">Your answers and attempts will be recorded for learning progress.</p>
+    </div>
+  </section>
 
-<div class="card" id="home">
-<h1>💪 MUSCLE QUEST</h1>
-<h2>3D Anatomy Adventure</h2>
-<p>Welcome, Future Muscle Master!</p>
-<p>Explore skeletal muscle anatomy, complete five missions and prove your knowledge.</p>
-<h2>5 Missions | 40 Questions</h2>
-<button onclick="showMissions()">START ADVENTURE</button>
-<p class="small">Individual Player Mode</p>
+  <section id="missions" class="hidden">
+    <div class="card">
+      <div class="eyebrow">YOUR LEARNING JOURNEY</div>
+      <h2 class="section-title">Choose Your Mission</h2>
+      <p class="sub">Complete all 8 questions in a mission to unlock the next challenge.</p>
+      <div class="mission-grid" id="missionGrid"></div>
+      <div class="actions">
+        <button class="secondary" onclick="goHome()">← Home</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div class="topline">
+        <span id="missionLabel">MISSION 1</span>
+        <span id="questionLabel">QUESTION 1 / 8</span>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+      <div class="question-type" id="questionType"></div>
+      <div class="question" id="questionText"></div>
+      <div id="answerArea"></div>
+      <div id="feedback"></div>
+      <div class="actions">
+        <button class="secondary" onclick="showMissions()">Exit Mission</button>
+        <button id="actionButton" class="primary" onclick="submitAnswer()">CHECK ANSWER</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card result">
+      <div class="eyebrow">MISSION COMPLETED</div>
+      <h2 id="resultTitle">Well Done!</h2>
+      <div class="score" id="resultScore">8/8</div>
+      <p id="resultMessage" class="sub"></p>
+      <button class="primary" onclick="showMissions()">CONTINUE →</button>
+    </div>
+  </section>
+
+  <footer> MUSCLE QUEST • ANATOMY & PHYSIOLOGY LEARNING GAME </footer>
 </div>
-
-<div class="card hidden" id="missions">
-<h1>MISSION MAP</h1>
-<p>Get 8/8 to unlock the next mission!</p>
-<div id="missionList"></div>
-<button onclick="goHome()">HOME</button>
-</div>
-
-<div class="card hidden" id="quiz">
-<h2 id="missionTitle"></h2>
-<div class="progress"><div id="bar"></div></div>
-<p id="progress"></p>
-<p class="small" id="type"></p>
-<h2 id="question"></h2>
-<div id="options"></div>
-<p id="feedback"></p>
-<button id="next" class="hidden" onclick="nextQuestion()">NEXT</button>
-</div>
-
-<div class="card hidden" id="result">
-<h1 id="resultTitle"></h1>
-<h2 id="score"></h2>
-<p id="message"></p>
-<button onclick="showMissions()">BACK TO MISSIONS</button>
-<button onclick="goHome()">HOME</button>
-</div>
-
-<footer>
-BHS405 ANATOMY & PHYSIOLOGY<br><br>
-Created by:<br>
-Nur Hazirah | Siti Julaikha | Nur Aliya Atiqah
-</footer>
 
 <script>
+const GOOGLE_SHEETS_URL =
+"https://script.google.com/a/macros/student.uitm.edu.my/s/AKfycbxrqSRtYX-Idcc81JWvfRXiNPcDclhPH4jHYPY7PhmNFwW2lMXPA8HBGMi6Mtx6a4rZNg/exec";
+
 const missions = [
 {
-title:"Mission 1: Muscle Basics",
-questions:[
-["MCQ","What is the main function of skeletal muscles?",["Movement","Digestion","Blood production","Hormone production"],0],
-["MCQ","Which type of muscle is attached to bones?",["Smooth","Cardiac","Skeletal","Visceral"],2],
-["MCQ","What connects skeletal muscles to bones?",["Ligaments","Tendons","Cartilage","Joints"],1],
-["MCQ","Which muscle bends the elbow?",["Biceps brachii","Triceps brachii","Quadriceps","Gastrocnemius"],0],
-["MCQ","Which nervous system controls voluntary skeletal muscle movement?",["Autonomic","Somatic","Enteric","None"],1],
-["TRUE/FALSE","Skeletal muscles are generally under voluntary control.",["True","False"],0],
-["TRUE/FALSE","Skeletal muscle tissue is non-striated.",["True","False"],1],
-["MCQ","Which description best matches skeletal muscle?",["Voluntary and attached to bones","Involuntary and in the heart","Involuntary and in organs","Found only in blood vessels"],0]
-]
+ title:"Muscle Structure & Physiology",
+ description:"Muscle organisation, sarcomeres and muscle fibre characteristics.",
+ questions:[
+  {type:"MCQ",q:"A muscle biopsy reveals long, cylindrical, striated fibres with multiple nuclei located peripherally. Which type of muscle tissue is being examined?",o:["Smooth muscle","Cardiac muscle","Skeletal muscle","Visceral muscle"],a:2,e:"Skeletal muscle fibres are long, cylindrical, striated and multinucleated, with nuclei typically located at the periphery."},
+  {type:"MCQ",q:"During histological examination, a bundle of muscle fibres is identified. Which connective tissue layer surrounds this bundle, known as a fascicle?",o:["Endomysium","Perimysium","Epimysium","Sarcolemma"],a:1,e:"Perimysium surrounds each fascicle. Endomysium surrounds individual muscle fibres, while epimysium surrounds the entire muscle."},
+  {type:"MCQ",q:"A patient has impaired transmission of a muscle action potential into the deeper regions of skeletal muscle fibres. Which structure is most likely affected?",o:["T-tubules","Myofibrils","Z discs","Mitochondria"],a:0,e:"Transverse tubules carry the action potential from the sarcolemma into the interior of the muscle fibre, supporting coordinated contraction."},
+  {type:"MCQ",q:"During skeletal muscle contraction, which change occurs within the sarcomere?",o:["The thick filaments become shorter","The thin filaments become shorter","The Z discs move closer together","The A band disappears"],a:2,e:"The sliding filament mechanism causes thin filaments to slide towards the centre. Z discs move closer, shortening the sarcomere, while filament lengths remain unchanged."},
+  {type:"MCQ",q:"A researcher compares a relaxed sarcomere with a fully contracted sarcomere. Which region remains approximately constant in length?",o:["I band","H zone","A band","Distance between Z discs"],a:2,e:"The A band represents the length of the thick filaments, which does not change during contraction."},
+  {type:"MCQ",q:"An athlete performs prolonged endurance exercise. Which muscle fibre characteristic best supports sustained aerobic activity?",o:["High fatigue resistance and oxidative capacity","Low mitochondrial density","Rapid fatigue with high force output","Dependence mainly on anaerobic glycolysis"],a:0,e:"Type I fibres contain many mitochondria, have high oxidative capacity and are resistant to fatigue."},
+  {type:"MCQ",q:"A patient suddenly stretches a muscle. Which sensory receptor primarily detects changes in muscle length and the rate of stretch?",o:["Golgi tendon organ","Muscle spindle","Nociceptor","Pacinian corpuscle"],a:1,e:"Muscle spindles detect muscle length and changes in length, contributing to the stretch reflex."},
+  {type:"TRUE/FALSE",q:"The Golgi tendon organ primarily detects tension generated within a muscle-tendon unit and contributes to regulation of muscle force.",o:["True","False"],a:0,e:"True. Golgi tendon organs respond to tension in the muscle-tendon unit and provide proprioceptive information."}
+ ]
 },
 {
-title:"Mission 2: Upper Body Muscles",
-questions:[
-["DRAG","Drag each muscle to its correct function.",
-["Biceps brachii","Triceps brachii","Deltoid","Pectoralis major"],
-["Elbow flexion","Elbow extension","Shoulder abduction","Arm adduction"],[0,1,2,3]],
-["MCQ","Which muscle covers the shoulder?",["Deltoid","Biceps","Trapezius","Pectoralis major"],0],
-["MCQ","Which muscle is located at the front of the upper arm?",["Triceps","Biceps brachii","Deltoid","Latissimus dorsi"],1],
-["MCQ","Which muscle extends the elbow?",["Biceps brachii","Triceps brachii","Pectoralis major","Deltoid"],1],
-["MCQ","Which muscle is found in the chest?",["Pectoralis major","Gastrocnemius","Soleus","Gluteus maximus"],0],
-["TRUE/FALSE","The deltoid helps abduct the arm.",["True","False"],0],
-["TRUE/FALSE","The triceps brachii is located at the front of the upper arm.",["True","False"],1],
-["MCQ","Which large muscle is located across the upper back?",["Trapezius","Rectus femoris","Soleus","Tibialis anterior"],0]
-]
+ title:"Upper Body Muscles",
+ description:"Upper-limb movement, muscle actions, nerve supply and clinical assessment.",
+ questions:[
+  {type:"MATCH",q:"Match each muscle with its primary action. Select the correct action for each muscle.",items:["Biceps brachii","Triceps brachii","Middle deltoid","Pectoralis major"],matches:["Elbow flexion","Elbow extension","Shoulder abduction","Shoulder horizontal adduction"],a:[0,1,2,3],e:"Biceps brachii flexes the elbow; triceps brachii extends it; middle deltoid abducts the shoulder; pectoralis major contributes to horizontal adduction."},
+  {type:"MCQ",q:"A patient sustains a radial nerve injury in the upper arm. Which movement is most likely to be weakened due to involvement of the triceps brachii?",o:["Elbow extension","Elbow flexion","Wrist pronation","Shoulder medial rotation"],a:0,e:"The radial nerve supplies the triceps brachii. Injury may weaken elbow extension."},
+  {type:"MCQ",q:"During a physical assessment, a patient is asked to abduct the shoulder against resistance. Which part of the deltoid is most directly involved in this movement?",o:["Anterior fibres","Middle fibres","Posterior fibres","All fibres equally"],a:1,e:"The middle fibres of the deltoid are the primary contributors to shoulder abduction."},
+  {type:"MCQ",q:"A nurse assesses a patient who has difficulty turning the palm upwards against resistance, particularly with the elbow flexed. Which muscle is an important supinator in this position?",o:["Brachialis","Biceps brachii","Triceps brachii","Pronator teres"],a:1,e:"Biceps brachii is a powerful forearm supinator, particularly when the elbow is flexed."},
+  {type:"MCQ",q:"A patient experiences shoulder instability following a rotator cuff injury. What is the main stabilising role of the rotator cuff muscles at the glenohumeral joint?",o:["Producing wrist flexion","Compressing and stabilising the humeral head in the glenoid cavity","Extending the elbow","Stabilising the knee joint"],a:1,e:"The rotator cuff muscles help maintain the humeral head within the glenoid cavity through dynamic stabilisation."},
+  {type:"MCQ",q:"During the upward phase of a push-up, which combination contributes substantially to shoulder horizontal adduction and elbow extension?",o:["Pectoralis major and triceps brachii","Biceps brachii and latissimus dorsi","Hamstrings and quadriceps","Deltoid and tibialis anterior"],a:0,e:"Pectoralis major contributes to shoulder horizontal adduction, while triceps brachii extends the elbow during the upward phase."},
+  {type:"MCQ",q:"A patient has difficulty raising the arm above shoulder level due to impaired scapular upward rotation. Which muscle combination is important for this movement?",o:["Rhomboids and levator scapulae","Upper trapezius, lower trapezius and serratus anterior","Biceps brachii and triceps brachii","Pectoralis minor and latissimus dorsi"],a:1,e:"The upper and lower trapezius work with serratus anterior to produce scapular upward rotation."},
+  {type:"MCQ",q:"A patient reports shoulder pain and weakness when initiating abduction from the side of the body. Which rotator cuff muscle is particularly associated with initiating the first part of shoulder abduction?",o:["Infraspinatus","Teres minor","Supraspinatus","Subscapularis"],a:2,e:"Supraspinatus assists in initiating shoulder abduction and works with the deltoid during the movement."}
+ ]
 },
 {
-title:"Mission 3: Lower Body Muscles",
-questions:[
-["MCQ","Which muscle group is located at the front of the thigh?",["Hamstrings","Quadriceps","Calf muscles","Gluteals"],1],
-["MCQ","Which is the largest muscle of the buttock?",["Gluteus maximus","Deltoid","Sartorius","Soleus"],0],
-["MCQ","Which prominent muscle is found in the calf?",["Biceps brachii","Gastrocnemius","Trapezius","Pectoralis major"],1],
-["MCQ","Which muscle group helps extend the knee?",["Hamstrings","Quadriceps","Biceps brachii","Gluteals"],1],
-["MCQ","Which muscle helps dorsiflex the ankle?",["Gastrocnemius","Tibialis anterior","Gluteus maximus","Soleus"],1],
-["MCQ","The hamstrings are located where?",["Front of thigh","Back of thigh","Chest","Upper arm"],1],
-["TRUE/FALSE","The quadriceps help extend the knee.",["True","False"],0],
-["MCQ","Which muscle group helps a person stand on their toes?",["Calf muscles","Biceps brachii","Deltoid","Abdominal muscles"],0]
-]
+ title:"Lower Body Muscles",
+ description:"Mobility, gait, lower-limb actions and clinical nursing scenarios.",
+ questions:[
+  {type:"MCQ",q:"An older adult has difficulty rising from a chair. Weakness is identified in the quadriceps femoris. Which movement is most directly affected during the standing phase?",o:["Knee extension","Ankle dorsiflexion","Hip adduction","Knee flexion"],a:0,e:"Quadriceps femoris extends the knee, an essential action when rising from a chair."},
+  {type:"MCQ",q:"A patient presents with foot drop following a common fibular nerve injury. Which muscle is most directly associated with the loss of ankle dorsiflexion?",o:["Gastrocnemius","Tibialis anterior","Soleus","Gluteus maximus"],a:1,e:"Tibialis anterior is a major ankle dorsiflexor and is supplied by the deep fibular nerve."},
+  {type:"MCQ",q:"A patient walks downstairs slowly. The quadriceps muscles contract while lengthening to control knee flexion. What type of contraction is occurring?",o:["Concentric","Eccentric","Isometric","Isokinetic"],a:1,e:"During controlled descent, the quadriceps lengthen under tension to control knee flexion. This is an eccentric contraction."},
+  {type:"MCQ",q:"A patient is asked to stand on tiptoe during a mobility assessment. Which muscle group produces the main ankle movement?",o:["Ankle dorsiflexors","Ankle plantar flexors","Hip adductors","Knee extensors"],a:1,e:"Gastrocnemius and soleus are major plantar flexors, enabling the patient to rise onto the toes."},
+  {type:"MCQ",q:"A sprinter experiences a hamstring strain. Which combination of actions is primarily associated with the hamstring muscle group?",o:["Knee extension and hip flexion","Knee flexion and hip extension","Ankle dorsiflexion and knee extension","Hip abduction and ankle inversion"],a:1,e:"The hamstrings primarily flex the knee and extend the hip."},
+  {type:"MCQ",q:"During a single-leg stance assessment, a patient's pelvis drops on the unsupported side. Weakness of which muscle group on the stance leg is commonly associated with this finding?",o:["Gluteus medius and gluteus minimus","Rectus femoris and vastus lateralis","Gastrocnemius and soleus","Adductor longus and gracilis"],a:0,e:"Gluteus medius and minimus stabilise the pelvis during single-leg stance. Weakness may produce a Trendelenburg sign."},
+  {type:"MCQ",q:"During the downward phase of a squat, the knee flexes while the quadriceps control the movement against gravity. Which contraction occurs?",o:["Concentric contraction of quadriceps","Eccentric contraction of quadriceps","Isometric contraction of quadriceps only","No muscle activity"],a:1,e:"The quadriceps control the descent by producing tension while lengthening, which is an eccentric contraction."},
+  {type:"MCQ",q:"A patient has a suspected Achilles tendon rupture and cannot perform a single-leg heel raise. Which movement is most directly compromised?",o:["Ankle plantar flexion","Ankle dorsiflexion","Knee extension","Hip flexion"],a:0,e:"The Achilles tendon transmits force from gastrocnemius and soleus to the calcaneus, supporting plantar flexion."}
+ ]
 },
 {
-title:"Mission 4: Muscle Functions",
-questions:[
-["MCQ","What does flexion generally do to a joint?",["Increases joint angle","Decreases joint angle","Stops movement","Rotates only"],1],
-["MCQ","What does extension generally do?",["Decreases joint angle","Increases joint angle","Bends the joint","Moves away from midline"],1],
-["MCQ","What is abduction?",["Movement towards midline","Movement away from midline","Bending a joint","Straightening a joint"],1],
-["MCQ","What is adduction?",["Movement away from midline","Movement towards midline","Rotation only","Extension only"],1],
-["MCQ","Which is an important function of skeletal muscles?",["Heat production","Bile production","Urine filtration","Insulin secretion"],0],
-["TRUE/FALSE","Skeletal muscles help maintain body posture.",["True","False"],0],
-["TRUE/FALSE","Antagonistic muscles can produce opposite actions.",["True","False"],0],
-["MCQ","Which muscle is an elbow flexor?",["Biceps brachii","Gastrocnemius","Gluteus maximus","Tibialis anterior"],0]
-]
+ title:"Muscle Function & Movement",
+ description:"Muscle contractions, leverage, coordination and movement analysis.",
+ questions:[
+  {type:"MCQ",q:"During a biceps curl, the elbow acts as the fulcrum, the biceps applies effort near the elbow and the weight is held in the hand. Which lever class is demonstrated?",o:["First-class lever","Second-class lever","Third-class lever","Fourth-class lever"],a:2,e:"A third-class lever has the effort between the fulcrum and the load. The biceps curl is a common example."},
+  {type:"MCQ",q:"When a person rises onto their toes, the ball of the foot acts as the fulcrum, body weight is the load and the calf muscles provide effort. Which lever class is involved?",o:["First-class lever","Second-class lever","Third-class lever","Fourth-class lever"],a:1,e:"In a second-class lever, the load lies between the fulcrum and effort. Standing on tiptoe is a typical example."},
+  {type:"MCQ",q:"A nurse observes a patient holding a heavy object at a fixed elbow angle without visible movement. Which type of muscle contraction is occurring?",o:["Concentric","Eccentric","Isometric","Isotonic shortening"],a:2,e:"An isometric contraction generates tension without a change in muscle length or joint angle."},
+  {type:"MCQ",q:"A patient slowly lowers a dumbbell from a flexed elbow position. The elbow flexor muscles remain active while lengthening. What type of contraction occurs?",o:["Concentric","Eccentric","Isometric","Passive relaxation"],a:1,e:"The elbow flexors control the lowering movement while lengthening under tension, which is eccentric contraction."},
+  {type:"MCQ",q:"When lifting a dumbbell during the upward phase of a biceps curl, the elbow flexors shorten to produce movement. Which contraction is occurring?",o:["Eccentric","Isometric","Concentric","Passive"],a:2,e:"A concentric contraction occurs when an active muscle shortens while producing force."},
+  {type:"MCQ",q:"During a controlled movement, agonist and antagonist muscles contract simultaneously around a joint. What is an important functional benefit of this co-contraction?",o:["Eliminating all joint movement permanently","Improving joint stability and control","Stopping sensory feedback","Preventing all muscle fatigue"],a:1,e:"Co-contraction can improve joint stability and control, especially during precise or demanding movements."},
+  {type:"MCQ",q:"A muscle attaches to two bones and produces movement when it contracts. In a typical limb movement, what usually happens to the insertion?",o:["It moves towards the origin","It always remains fixed","It moves away from the origin","It becomes the joint capsule"],a:0,e:"In many limb movements, the insertion moves towards the relatively fixed origin. The actual movement depends on the task and fixation."},
+  {type:"MCQ",q:"Many skeletal muscles operate as third-class levers. What is a common functional advantage of this arrangement?",o:["Maximum force output with minimal effort","Greater movement speed and range at the distal segment","Elimination of the need for muscle contraction","No requirement for joint stabilisation"],a:1,e:"Third-class levers generally sacrifice mechanical advantage for greater speed and range of movement at the distal segment."}
+ ]
 },
 {
-title:"Mission 5: Muscle Contraction Challenge",
-questions:[
-["MCQ","Which protein forms the thin filaments in skeletal muscle?",["Myosin","Actin","Collagen","Keratin"],1],
-["MCQ","Which protein forms the thick filaments?",["Actin","Myosin","Elastin","Albumin"],1],
-["MCQ","Which ion is essential for initiating muscle contraction?",["Sodium only","Calcium","Iron","Chloride"],1],
-["MCQ","Which molecule provides energy for muscle contraction?",["ATP","DNA","RNA","Collagen"],0],
-["MCQ","Where does a motor neuron communicate with a muscle fibre?",["Neuromuscular junction","Sarcomere","Tendon","Perimysium"],0],
-["MCQ","What theory explains the interaction of actin and myosin?",["Sliding filament theory","Cell theory","Germ theory","Diffusion theory"],0],
-["TRUE/FALSE","The sliding filament theory involves actin and myosin.",["True","False"],0],
-["MCQ","A patient has reduced ability to generate muscle force after prolonged activity. What is this called?",["Muscle fatigue","Hypertrophy","Muscle growth","Bone fracture"],0]
-]
+ title:"Muscle Contraction & Clinical Nursing",
+ description:"Neuromuscular transmission, calcium regulation, ATP and clinical application.",
+ questions:[
+  {type:"MCQ",q:"An action potential reaches the terminal of a motor neuron. Which event directly triggers the release of acetylcholine into the synaptic cleft?",o:["Calcium enters the presynaptic terminal through voltage-gated channels","Sodium leaves the muscle fibre","ATP binds to actin","Calcium is pumped into the sarcoplasmic reticulum"],a:0,e:"Depolarisation opens voltage-gated calcium channels. Calcium entry triggers synaptic vesicles to release acetylcholine."},
+  {type:"MCQ",q:"At the neuromuscular junction, acetylcholine binds to receptors on the motor end plate. What is the immediate result?",o:["An end-plate potential is generated","The sarcomere immediately shortens without an action potential","The muscle releases insulin","The tendon becomes relaxed"],a:0,e:"Acetylcholine binds nicotinic receptors, opening ligand-gated channels and producing an end-plate potential that can trigger a muscle action potential."},
+  {type:"MCQ",q:"A disorder interferes with calcium release from the sarcoplasmic reticulum. Which process will be directly impaired?",o:["Exposure of myosin-binding sites on actin","Formation of red blood cells","Transmission of sensory information from the skin","Production of synovial fluid"],a:0,e:"Calcium binds to troponin C, causing tropomyosin to move and expose myosin-binding sites on actin."},
+  {type:"MCQ",q:"During excitation-contraction coupling, which structure acts as a voltage sensor and is functionally coupled to calcium-release channels in the sarcoplasmic reticulum?",o:["Dihydropyridine receptor","Acetylcholinesterase","Troponin I","Myosin light chain"],a:0,e:"The dihydropyridine receptor in the T-tubule membrane senses depolarisation and is coupled to ryanodine receptors in the sarcoplasmic reticulum."},
+  {type:"MCQ",q:"A student is explaining the cross-bridge cycle. What is the main role of ATP binding to the myosin head?",o:["It causes myosin to detach from actin","It exposes calcium-binding sites on troponin","It permanently locks myosin onto actin","It breaks down the actin filament"],a:0,e:"ATP binding reduces myosin's affinity for actin, allowing the cross-bridge to detach."},
+  {type:"MCQ",q:"Following ATP hydrolysis, the myosin head becomes energised. Which event allows the power stroke to occur?",o:["Release of inorganic phosphate from myosin","Binding of acetylcholine to its receptor","Pumping calcium into the sarcoplasm","Breakdown of the Z disc"],a:0,e:"After cross-bridge formation, release of inorganic phosphate is associated with the power stroke, pulling actin towards the centre of the sarcomere."},
+  {type:"MCQ",q:"A patient is recovering after repeated muscle contractions. Which protein pump helps lower cytosolic calcium by transporting calcium back into the sarcoplasmic reticulum?",o:["SERCA pump","Sodium-potassium pump","Acetylcholine receptor","Voltage-gated sodium channel"],a:0,e:"SERCA uses ATP to pump calcium from the cytosol back into the sarcoplasmic reticulum, allowing muscle relaxation."},
+  {type:"TRUE/FALSE",q:"In the absence of sufficient ATP, myosin heads cannot detach normally from actin, contributing to sustained cross-bridge attachment.",o:["True","False"],a:0,e:"True. ATP is required for myosin to detach from actin. Without ATP, cross-bridges remain attached, as illustrated by rigor."}
+ ]
 }
 ];
 
-let completed=JSON.parse(localStorage.getItem("mqCompleted")||"[false,false,false,false,false]");
-let currentMission=0,currentQuestion=0,points=0,answered=false;
-let dragMatches={};
+let studentName = "";
+let studentClass = "";
+let currentMission = 0;
+let currentQuestion = 0;
+let attemptCounts = {};
+let answeredCorrectly = {};
+let selectedOption = null;
+let matchSelections = [];
+let questionLocked = false;
 
-let wrongQuestions=[];
-let retryQueue=[];
-let retryPosition=0;
-let retryMode=false;
+function showOnly(id) {
+  ["home","missions","quiz","result"].forEach(section => {
+    document.getElementById(section).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
 
-function hideAll(){
- document.querySelectorAll(".card").forEach(x=>x.classList.add("hidden"));
-}
-function goHome(){
- hideAll();
- document.getElementById("home").classList.remove("hidden");
-}
-function showMissions(){
- hideAll();
- document.getElementById("missions").classList.remove("hidden");
- let area=document.getElementById("missionList");
- area.innerHTML="";
- missions.forEach((m,i)=>{
-  let unlocked=(i===0||completed[i-1]);
-  let b=document.createElement("button");
-  b.className="mission";
-  b.disabled=!unlocked;
-  b.innerText=(completed[i]?"✅ COMPLETED: ":unlocked?"🔓 OPEN: ":"🔒 LOCKED: ")+m.title;
-  b.onclick=()=>startMission(i);
-  area.appendChild(b);
- });
-}
-function startMission(i){
- currentMission=i;
-currentQuestion=0;
-points=0;
-wrongQuestions=[];
-retryQueue=[];
-retryPosition=0;
-retryMode=false;
- hideAll();
- document.getElementById("quiz").classList.remove("hidden");
- displayQuestion();
-}
-function displayQuestion(){
- answered=false;
- let q=missions[currentMission].questions[currentQuestion];
- document.getElementById("missionTitle").innerText=missions[currentMission].title;
- document.getElementById("progress").innerText="Question "+(currentQuestion+1)+" of 8";
- document.getElementById("bar").style.width=(currentQuestion/8*100)+"%";
- document.getElementById("type").innerText="QUESTION TYPE: "+q[0];
- document.getElementById("question").innerText=q[1];
- document.getElementById("feedback").innerText="";
- document.getElementById("next").classList.add("hidden");
- let area=document.getElementById("options");
- area.innerHTML="";
- if(q[0]==="DRAG"){buildDrag(q,area);return;}
- q[2].forEach((answer,i)=>{
-  let b=document.createElement("button");
-  b.className="option";
-  b.innerText=answer;
-  b.onclick=()=>checkAnswer(i);
-  area.appendChild(b);
- });
-}
-function buildDrag(q,area){
- dragMatches={};
- let bank=document.createElement("div");
- bank.innerHTML="<p><b>DRAG THESE MUSCLES</b></p>";
- q[2].forEach((name,i)=>{
-  let item=document.createElement("div");
-  item.className="dragitem";
-  item.draggable=true;
-  item.id="muscle"+i;
-  item.innerText=name;
-  item.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",String(i)));
-  bank.appendChild(item);
- });
- area.appendChild(bank);
- let targets=document.createElement("div");
- targets.innerHTML="<p><b>DROP ON THE CORRECT FUNCTION</b></p>";
- q[3].forEach((functionName,i)=>{
-  let row=document.createElement("div");
-  row.className="matchrow";
-  let label=document.createElement("div");
-  label.innerText=functionName;
-  let zone=document.createElement("div");
-  zone.className="dropzone";
-  zone.innerText="Drop muscle here";
-  zone.dataset.target=i;
-  zone.addEventListener("dragover",e=>e.preventDefault());
-  zone.addEventListener("drop",e=>{
-   e.preventDefault();
-   if(answered)return;
-   let dragged=Number(e.dataTransfer.getData("text/plain"));
-   dragMatches[i]=dragged;
-   zone.innerText=q[2][dragged];
-   zone.style.borderStyle="solid";
-  
-if(Object.keys(dragMatches).length===4){
- let correct=q[4].every((v,index)=>dragMatches[index]===v);
- let feedback=document.getElementById("feedback");
+function startAdventure() {
+  const name = document.getElementById("studentName").value.trim();
+  const group = document.getElementById("studentClass").value.trim();
 
- if(correct){
-  points++;
-
-  if(retryMode){
-   let index=wrongQuestions.indexOf(currentQuestion);
-   if(index!==-1)wrongQuestions.splice(index,1);
+  if (!name || !group) {
+    alert("Please enter your name and class/group before starting.");
+    return;
   }
 
-  feedback.innerText="✅ All matches correct!";
-  feedback.style.color="#65f0a0";
- }else{
-  if(!wrongQuestions.includes(currentQuestion)){
-   wrongQuestions.push(currentQuestion);
-  }
-
-  feedback.innerText="❌ Incorrect matches. You can retry later!";
-  feedback.style.color="#ff9999";
- }
-
- answered=true;
- document.getElementById("next").classList.remove("hidden");
-}
-});
-row.appendChild(label);row.appendChild(zone);targets.appendChild(row);
-});
-area.appendChild(targets);
-}
-function checkAnswer(i){
- if(answered)return;
- answered=true;
-
- let q=missions[currentMission].questions[currentQuestion];
- let feedback=document.getElementById("feedback");
-
- if(i===q[3]){
-  points++;
-
-  if(retryMode){
-   let index=wrongQuestions.indexOf(currentQuestion);
-   if(index!==-1)wrongQuestions.splice(index,1);
-  }
-
-  feedback.innerText="✅ Correct! Well done!";
-  feedback.style.color="#65f0a0";
- }else{
-  if(!wrongQuestions.includes(currentQuestion)){
-   wrongQuestions.push(currentQuestion);
-  }
-
-  feedback.innerText="❌ Incorrect. Correct answer: "+q[2][q[3]];
-  feedback.style.color="#ff9999";
- }
-
- document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
- document.getElementById("next").classList.remove("hidden");
+  studentName = name;
+  studentClass = group;
+  showMissions();
 }
 
-function nextQuestion(){
- if(!retryMode){
-  currentQuestion++;
-
-  if(currentQuestion<8){
-   displayQuestion();
-  }else if(wrongQuestions.length>0){
-   retryMode=true;
-   retryQueue=wrongQuestions.slice();
-   retryPosition=0;
-   currentQuestion=retryQueue[0];
-   displayQuestion();
-  }else{
-   finishMission();
+function getCompleted() {
+  try {
+    return JSON.parse(localStorage.getItem("mqCompleted") || "[]");
+  } catch (error) {
+    return [];
   }
- }else{
-  retryPosition++;
+}
 
-  if(retryPosition<retryQueue.length){
-   currentQuestion=retryQueue[retryPosition];
-   displayQuestion();
-  }else if(wrongQuestions.length>0){
-   retryQueue=wrongQuestions.slice();
-   retryPosition=0;
-   currentQuestion=retryQueue[0];
-   displayQuestion();
-  }else{
-   finishMission();
+function saveCompleted(completed) {
+  localStorage.setItem("mqCompleted", JSON.stringify(completed));
+}
+
+function showMissions() {
+  showOnly("missions");
+  const grid = document.getElementById("missionGrid");
+  const completed = getCompleted();
+  grid.innerHTML = "";
+
+  missions.forEach((mission,index) => {
+    const unlocked = index === 0 || completed.includes(index - 1);
+    const done = completed.includes(index);
+    const button = document.createElement("button");
+    button.className = "mission" + (unlocked ? "" : " locked");
+    button.disabled = !unlocked;
+    button.innerHTML = `
+      <div class="number">MISSION ${index + 1} ${done ? "✓ COMPLETED" : unlocked ? "• UNLOCKED" : "• LOCKED"}</div>
+      <h3>${mission.title}</h3>
+      <p>${mission.description}</p>
+      <strong>${done ? "Completed" : unlocked ? "Start mission →" : "Complete previous mission first"}</strong>
+    `;
+    button.addEventListener("click", () => startMission(index));
+    grid.appendChild(button);
+  });
+}
+
+function startMission(index) {
+  currentMission = index;
+  currentQuestion = 0;
+  answeredCorrectly = {};
+  attemptCounts = {};
+  showOnly("quiz");
+  displayQuestion();
+}
+
+function displayQuestion() {
+  const question = missions[currentMission].questions[currentQuestion];
+  selectedOption = null;
+  matchSelections = [];
+  questionLocked = false;
+
+  document.getElementById("missionLabel").textContent =
+    "MISSION " + (currentMission + 1) + " • " + missions[currentMission].title;
+  document.getElementById("questionLabel").textContent =
+    "QUESTION " + (currentQuestion + 1) + " / 8";
+  document.getElementById("progress").style.width =
+    (currentQuestion / 8 * 100) + "%";
+  document.getElementById("questionType").textContent =
+    question.type === "MATCH" ? "MATCHING ACTIVITY" : question.type;
+  document.getElementById("questionText").textContent = question.q;
+  document.getElementById("feedback").innerHTML = "";
+  document.getElementById("actionButton").textContent = "CHECK ANSWER";
+  document.getElementById("actionButton").disabled = false;
+
+  const area = document.getElementById("answerArea");
+  area.innerHTML = "";
+
+  if (question.type === "MATCH") {
+    buildMatching(question,area);
+  } else {
+    const options = document.createElement("div");
+    options.className = "options";
+
+    question.o.forEach((option,index) => {
+      const button = document.createElement("button");
+      button.className = "option";
+      button.textContent = String.fromCharCode(65 + index) + ". " + option;
+      button.addEventListener("click", () => {
+        if (questionLocked) return;
+        selectedOption = index;
+        document.querySelectorAll(".option").forEach(item => item.classList.remove("selected"));
+        button.classList.add("selected");
+      });
+      options.appendChild(button);
+    });
+
+    area.appendChild(options);
   }
- }
 }
-  
-function finishMission(){
- hideAll();
- document.getElementById("result").classList.remove("hidden");
- document.getElementById("score").innerText="Your Score: "+points+" / 8";
- if(points===8){
-  completed[currentMission]=true;
-  localStorage.setItem("mqCompleted",JSON.stringify(completed));
-  document.getElementById("resultTitle").innerText="MISSION PASSED! 🏆";
-  document.getElementById("message").innerText=currentMission===4?
-   "You completed all five missions! You are a MUSCLE MASTER!":
-   "Perfect score! Your next mission is now unlocked.";
- }else{
-  document.getElementById("resultTitle").innerText="MISSION NOT COMPLETED";
-  document.getElementById("message").innerText="You need 8/8 to unlock the next mission. Review and try again!";
- }
+
+function buildMatching(question,area) {
+  const list = document.createElement("div");
+  list.className = "match-list";
+
+  question.items.forEach((item,index) => {
+    const row = document.createElement("div");
+    row.className = "match-row";
+
+    const label = document.createElement("strong");
+    label.textContent = item;
+
+    const select = document.createElement("select");
+    select.dataset.index = index;
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Select action...";
+    select.appendChild(defaultOption);
+
+    question.matches.forEach((match,matchIndex) => {
+      const option = document.createElement("option");
+      option.value = matchIndex;
+      option.textContent = match;
+      select.appendChild(option);
+    });
+
+    select.addEventListener("change", () => {
+      matchSelections[index] = select.value === "" ? null : Number(select.value);
+    });
+
+    row.appendChild(label);
+    row.appendChild(select);
+    list.appendChild(row);
+  });
+
+  area.appendChild(list);
 }
-goHome();
+
+function submitAnswer() {
+  if (questionLocked) {
+    nextQuestion();
+    return;
+  }
+
+  const question = missions[currentMission].questions[currentQuestion];
+  let isCorrect = false;
+  let studentAnswer = "";
+  let correctAnswer = "";
+
+  if (question.type === "MATCH") {
+    const selects = document.querySelectorAll(".match-row select");
+    const values = Array.from(selects).map(select =>
+      select.value === "" ? null : Number(select.value)
+    );
+
+    if (values.some(value => value === null)) {
+      alert("Please complete all matching answers.");
+      return;
+    }
+
+    studentAnswer = question.items.map((item,index) =>
+      item + " = " + question.matches[values[index]]
+    ).join("; ");
+
+    correctAnswer = question.items.map((item,index) =>
+      item + " = " + question.matches[question.a[index]]
+    ).join("; ");
+
+    isCorrect = values.every((value,index) => value === question.a[index]);
+  } else {
+    if (selectedOption === null) {
+      alert("Please select an answer first.");
+      return;
+    }
+
+    studentAnswer = question.o[selectedOption];
+    correctAnswer = question.o[question.a];
+    isCorrect = selectedOption === question.a;
+  }
+
+  const key = currentMission + "-" + currentQuestion;
+  attemptCounts[key] = (attemptCounts[key] || 0) + 1;
+
+  if (isCorrect) {
+    answeredCorrectly[key] = true;
+  }
+
+  const score = Object.keys(answeredCorrectly).length;
+
+  sendResponse({
+    studentName: studentName,
+    studentClass: studentClass,
+    mission: "Mission " + (currentMission + 1) + ": " + missions[currentMission].title,
+    question: question.q,
+    questionType: question.type,
+    studentAnswer: studentAnswer,
+    correctAnswer: correctAnswer,
+    isCorrect: isCorrect,
+    attempt: attemptCounts[key],
+    score: score + "/8"
+  });
+
+  questionLocked = true;
+  showFeedback(isCorrect,question.e);
+}
+
+function showFeedback(isCorrect,explanation) {
+  const feedback = document.getElementById("feedback");
+  feedback.className = "feedback " + (isCorrect ? "good" : "bad");
+
+  if (isCorrect) {
+    feedback.innerHTML = "<strong>✓ Correct!</strong><br>" + explanation;
+    document.getElementById("actionButton").textContent =
+      currentQuestion === 7 ? "VIEW RESULTS" : "NEXT QUESTION →";
+  } else {
+    feedback.innerHTML = "<strong>✗ Not quite. Try again!</strong><br>" +
+      "Review the question and select another answer.";
+    document.getElementById("actionButton").textContent = "TRY AGAIN";
+  }
+}
+
+function nextQuestion() {
+  const key = currentMission + "-" + currentQuestion;
+
+  if (!answeredCorrectly[key]) {
+    questionLocked = false;
+    document.getElementById("feedback").innerHTML = "";
+    document.getElementById("actionButton").textContent = "CHECK ANSWER";
+    document.getElementById("actionButton").disabled = false;
+    return;
+  }
+
+  if (currentQuestion < 7) {
+    currentQuestion++;
+    displayQuestion();
+  } else {
+    finishMission();
+  }
+}
+
+function finishMission() {
+  const completed = getCompleted();
+
+  if (!completed.includes(currentMission)) {
+    completed.push(currentMission);
+    saveCompleted(completed);
+  }
+
+  showOnly("result");
+  document.getElementById("resultTitle").textContent =
+    missions[currentMission].title + " completed!";
+  document.getElementById("resultScore").textContent = "8/8";
+  document.getElementById("resultMessage").textContent =
+    "Excellent work, " + studentName +
+    "! You have answered all 8 questions correctly. " +
+    (currentMission < 4
+      ? "The next mission is now unlocked."
+      : "You have completed all five Muscle Quest missions!");
+}
+
+function sendResponse(payload) {
+  fetch(GOOGLE_SHEETS_URL,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{
+      "Content-Type":"text/plain;charset=utf-8"
+    },
+    body:JSON.stringify(payload)
+  }).catch(error => {
+    console.error("Google Sheets submission error:",error);
+  });
+}
+
+function goHome() {
+  showOnly("home");
+}
+
+showOnly("home");
 </script>
 </body>
 </html>
+
